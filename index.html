@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://chezacar.github.io/">
   <link rel="icon" type="image/png" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_32x32_fill_lanczos_center_3.png">
   <link rel="apple-touch-icon" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_180x180_fill_lanczos_center_3.png">
-  <link rel="stylesheet" href="assets/site.css?v=20260901d">
+  <link rel="stylesheet" href="assets/site.css?v=20261020a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zixing Lei | Agentic AI Research">
   <meta property="og:description" content="Research in recursive self-improvement, reinforcement learning, and embodied AI.">
@@ -54,7 +54,8 @@
       <a class="agentic-wordmark" href="#agentic-top"><span class="agentic-monogram">ZL</span><span>Zixing Lei Research</span></a>
       <div class="agentic-nav-links">
         <a href="#agentic-directions">Research directions</a>
-        <a href="#agentic-publications">Publications</a>
+        <a href="#agentic-publications">Papers</a>
+        <a href="#agentic-technical-reports">Technical Reports</a>
         <a href="#agentic-experience">Experience</a>
         <a href="mailto:chezacarss@sjtu.edu.cn">Contact</a>
       </div>
@@ -111,17 +112,44 @@
       </div>
     </section>
 
-    <section class="agentic-publications" id="agentic-publications" aria-labelledby="agentic-publications-title">
+    <section class="agentic-publications" id="agentic-publications" aria-labelledby="agentic-publications-title" data-agentic-publication-section data-agentic-item-label="paper">
       <div class="agentic-width">
         <div class="agentic-publication-head">
-          <h2 id="agentic-publications-title">Latest research</h2>
+          <h2 id="agentic-publications-title">Papers</h2>
           <div class="agentic-publication-actions">
-            <span class="agentic-result-count" data-agentic-count aria-live="polite">6 latest &middot; 20 total</span>
-            <a class="agentic-scholar" href="https://scholar.google.com/citations?user=4r3VI9EAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">View full Google Scholar profile &#8599;</a>
+            <span class="agentic-result-count" data-agentic-count aria-live="polite">6 latest &middot; 18 total</span>
+            <a class="agentic-scholar" href="https://scholar.google.com/citations?user=4r3VI9EAAAAJ&amp;hl=en&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar &#8599;</a>
+            <span class="agentic-section-divider" aria-hidden="true">&middot;</span>
+            <a class="agentic-scholar" href="#agentic-technical-reports">Technical Reports &darr;</a>
           </div>
         </div>
-
+        <p class="agentic-publication-empty" data-agentic-empty hidden>No papers in this research direction.</p>
         <div class="agentic-paper-grid agentic-latest-grid">
+          <article class="agentic-paper" data-agentic-tags="RSI,Embodied AI">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>NavGPT-3: Harnessing Context in a Hierarchical Navigation Runtime</h3>
+            <p class="agentic-authors">G. Zhou, Y. Hong, J. Zhang, X. Zhao, J. Zhou, <strong class="agentic-self-author">Z. Lei</strong>, Z. Wang, C. Zhao, X.-H. Chen, S. Gould, A. van den Hengel, Q. Wu.</p>
+            <p class="agentic-abstract">A hierarchical navigation runtime connects language-model reasoning with a low-latency action policy. Separate reasoning, acting, and monitoring threads manage context and control, enabling interruption handling and human-level success on RxR-CE.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2610.10787" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
+
+          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://youngsoul0731.github.io/ironman-project-page/" data-agentic-related-label="Project page">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>IronMan: Information-Constrained Video-Action Learning for Robot Manipulation</h3>
+            <p class="agentic-authors">Y. Zhang, W. Zhao, <strong class="agentic-self-author">Z. Lei</strong>, B. Chen, S. Chen.</p>
+            <p class="agentic-abstract">An information-constrained video-action framework uses a dynamics-aware bottleneck to suppress irrelevant visual detail while retaining action-relevant cues, improving manipulation performance and robustness under out-of-distribution shifts.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2610.07961" target="_blank" rel="noopener">Read paper &#8599;</a>
+            <a class="agentic-paper-link agentic-project-link" href="https://youngsoul0731.github.io/ironman-project-page/" target="_blank" rel="noopener">Project page &#8599;</a>
+          </article>
+
+          <article class="agentic-paper" data-agentic-tags="RSI">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>RSI-Master: Structuring Experiments to Guide Autonomous Model Improvement</h3>
+            <p class="agentic-authors">Y. Du, X. Yang, Z. Zhou, Y. Ge, C. Wang, J. Wang, S. Chen, Z. Liu, Y. Zhang, W. Gu, J. Zhang, <strong class="agentic-self-author">Z. Lei</strong>, S. Chen.</p>
+            <p class="agentic-abstract">An Experiment OS regularizes experimental actions and preserves traceable records, while reviewer-guided orchestration explores a growing research graph. Together they reduce hacking and strategy lock-in during autonomous model improvement.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2609.35561" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
+
           <article class="agentic-paper" data-agentic-tags="RSI,Embodied AI" data-agentic-related-url="navmcp/" data-agentic-related-label="Project page">
             <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>Scaffolding Foundation Models into Physical-World Agents Pushes the Frontier of Long-Horizon Navigation</h3>
@@ -140,55 +168,6 @@
             <a class="agentic-paper-link agentic-project-link" href="https://www.youtube.com/watch?v=x8_icElQ3qs" target="_blank" rel="noopener">Watch video &#8599;</a>
           </article>
 
-          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
-            <h3>Qwen-RobotNav Technical Report: A Scalable Navigation Model Designed for an Agentic Navigation System</h3>
-            <p class="agentic-authors">J. Zhang*, G. Zhou*, H. Yin*, Y. Huang*, <strong class="agentic-self-author">Z. Lei*</strong>, Q. Peng*, H. Yuan, J. Zhang, X. Guo, X. Chen, A. Yang, F. Huang, Z. Yang, J. Lin, D. Liu, J. Zhou, Z. Yu, J. Fan, Z. Liang, P. Lin, Y. Wang, H. Li, A. Chen, K. Yan, X. Xu, J. Li, L. Hu, M. Zhang, S. Li, W. Xiao, S. Bai, X. Ren, C. Lv, C. Wu, X.-H. Chen. <span class="agentic-equal-note">* Equal contribution</span></p>
-            <p class="agentic-abstract">A scalable navigation model with a reconfigurable observation strategy, allowing a high-level planner to switch task modes and context strategies during long-horizon execution.</p>
-            <a class="agentic-paper-link" href="https://arxiv.org/abs/2606.18112" target="_blank" rel="noopener">Read paper &#8599;</a>
-          </article>
-
-          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
-            <h3>Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models</h3>
-            <p class="agentic-authors">H. Yuan*, Z. Liang*, A. Chen*, Y. Wang*, H. Li*, P. Lin*, Y. Huang*, <strong class="agentic-self-author">Z. Lei*</strong>, T. Zhang*, J. Zhang, J. Zhang, J. Fan, G. Zhou, Q. Peng, C. Lv, X. Chen, A. Yang, F. Huang, J. Lin, D. Liu, J. Zhou, C. Wu, X.-H. Chen. <span class="agentic-equal-note">* Equal contribution</span></p>
-            <p class="agentic-abstract">A generalizable vision-language-action foundation model that aligns heterogeneous manipulation data across representation, motion, and behavior to enable large-scale training and cross-embodiment transfer.</p>
-            <a class="agentic-paper-link" href="https://arxiv.org/abs/2606.17846" target="_blank" rel="noopener">Read paper &#8599;</a>
-          </article>
-
-          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
-            <h3>Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation</h3>
-            <p class="agentic-authors">J. Zhang, X. Chen, A. Chen, et al.</p>
-            <p class="agentic-abstract">A language-conditioned video world model that predicts physically grounded futures across manipulation, autonomous driving, navigation, and human-to-robot transfer.</p>
-            <a class="agentic-paper-link" href="https://arxiv.org/abs/2606.17030" target="_blank" rel="noopener">Read paper &#8599;</a>
-          </article>
-
-          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
-            <h3>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</h3>
-            <p class="agentic-authors">Q. Wang, M. Li, J. Guan, et al.</p>
-            <p class="agentic-abstract">A unified embodied foundation model for manipulation, navigation, and trajectory prediction, extending vision-language reasoning into continuous action generation across robot embodiments.</p>
-            <a class="agentic-paper-link" href="https://arxiv.org/abs/2605.30280" target="_blank" rel="noopener">Read paper &#8599;</a>
-          </article>
-
-        </div>
-
-        <div class="agentic-more" data-agentic-more>
-          <button class="agentic-more-toggle" type="button" data-agentic-more-toggle aria-expanded="false" aria-controls="agentic-more-papers">
-            <span class="agentic-more-heading">
-              <span class="agentic-more-kicker">Archive</span>
-              <span class="agentic-more-title" data-agentic-more-label>More research</span>
-            </span>
-            <span class="agentic-more-meta">
-              <span data-agentic-more-count>14 publications</span>
-              <span class="agentic-more-icon" aria-hidden="true">+</span>
-            </span>
-          </button>
-
-          <div class="agentic-more-panel" id="agentic-more-papers" data-agentic-more-panel hidden>
-            <div class="agentic-paper-grid">
-
           <article class="agentic-paper" data-agentic-tags="Embodied AI">
             <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models</h3>
@@ -196,7 +175,21 @@
             <p class="agentic-abstract">VLAs-as-Tools separates temporal reasoning from local physical execution, enabling high-level agents to plan, select specialized VLA tools, monitor progress, and recover over long horizons.</p>
             <a class="agentic-paper-link" href="https://arxiv.org/abs/2605.13119" target="_blank" rel="noopener">Read paper &#8599;</a>
           </article>
+        </div>
 
+        <div class="agentic-more" data-agentic-more>
+          <button class="agentic-more-toggle" type="button" data-agentic-more-toggle aria-expanded="false" aria-controls="agentic-publications-archive">
+            <span class="agentic-more-heading">
+              <span class="agentic-more-kicker">Archive</span>
+              <span class="agentic-more-title" data-agentic-more-label>More papers</span>
+            </span>
+            <span class="agentic-more-meta">
+              <span data-agentic-more-count>12 papers</span>
+              <span class="agentic-more-icon" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="agentic-more-panel" id="agentic-publications-archive" data-agentic-more-panel hidden>
+            <div class="agentic-paper-grid">
           <article class="agentic-paper" data-agentic-tags="RSI">
             <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>DataMaster: Data-Centric Autonomous AI Research</h3>
@@ -207,7 +200,7 @@
 
           <article class="agentic-paper" data-agentic-tags="RSI">
             <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span></div><span class="agentic-paper-year">2026</span></div>
-            <h3>PRL-Bench: Evaluating LLMs&rsquo; Capabilities in Frontier Physics Research</h3>
+            <h3>PRL-Bench: A Comprehensive Benchmark Evaluating LLMs&rsquo; Capabilities in Frontier Physics Research</h3>
             <p class="agentic-authors">T. Miao, W. Jin, M. Zhang, et al.</p>
             <p class="agentic-abstract">A benchmark that reconstructs end-to-end physics research workflows to evaluate long-horizon reasoning, autonomous exploration, and objectively verifiable scientific outcomes.</p>
             <a class="agentic-paper-link" href="https://arxiv.org/abs/2604.15411" target="_blank" rel="noopener">Read paper &#8599;</a>
@@ -219,14 +212,6 @@
             <p class="agentic-authors">Z. Lei, G. Liu, Y. Zhang, et al.</p>
             <p class="agentic-abstract">EmboCoach-Bench evaluates agents that iteratively design, debug, and optimize embodied policies through environment feedback, spanning reward design and policy architecture.</p>
             <a class="agentic-paper-link" href="https://arxiv.org/abs/2601.21570" target="_blank" rel="noopener">Read paper &#8599;</a>
-          </article>
-
-          <article class="agentic-paper" data-agentic-tags="RSI">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span></div><span class="agentic-paper-year">2025</span></div>
-            <h3>Bohrium + SciMaster: Building the Infrastructure and Ecosystem for Agentic Science at Scale</h3>
-            <p class="agentic-authors">L. Zhang, S. Chen, Y. Cai, et al.</p>
-            <p class="agentic-abstract">An infrastructure-and-orchestration stack for traceable, reproducible long-horizon scientific workflows, turning diverse scientific assets into reusable agent-ready capabilities.</p>
-            <a class="agentic-paper-link" href="https://arxiv.org/abs/2512.20469" target="_blank" rel="noopener">Read paper &#8599;</a>
           </article>
 
           <article class="agentic-paper" data-agentic-tags="RL,Embodied AI">
@@ -302,6 +287,62 @@
           </article>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="agentic-publications" id="agentic-technical-reports" aria-labelledby="agentic-technical-reports-title" data-agentic-publication-section data-agentic-item-label="technical report">
+      <div class="agentic-width">
+        <div class="agentic-publication-head">
+          <h2 id="agentic-technical-reports-title">Technical Reports</h2>
+          <div class="agentic-publication-actions">
+            <span class="agentic-result-count" data-agentic-count aria-live="polite">5 technical reports</span>
+            <a class="agentic-scholar" href="https://scholar.google.com/citations?user=4r3VI9EAAAAJ&amp;hl=en&amp;sortby=pubdate" target="_blank" rel="noopener">Google Scholar &#8599;</a>
+            <span class="agentic-section-divider" aria-hidden="true">&middot;</span>
+            <a class="agentic-scholar" href="#agentic-publications">Papers &uarr;</a>
+          </div>
+        </div>
+        <p class="agentic-publication-empty" data-agentic-empty hidden>No technical reports in this research direction.</p>
+        <div class="agentic-paper-grid agentic-latest-grid">
+          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>Qwen-RobotNav Technical Report: A Scalable Navigation Model Designed for an Agentic Navigation System</h3>
+            <p class="agentic-authors">J. Zhang*, G. Zhou*, H. Yin*, Y. Huang*, <strong class="agentic-self-author">Z. Lei*</strong>, Q. Peng*, H. Yuan, J. Zhang, X. Guo, X. Chen, A. Yang, F. Huang, Z. Yang, J. Lin, D. Liu, J. Zhou, Z. Yu, J. Fan, Z. Liang, P. Lin, Y. Wang, H. Li, A. Chen, K. Yan, X. Xu, J. Li, L. Hu, M. Zhang, S. Li, W. Xiao, S. Bai, X. Ren, C. Lv, C. Wu, X.-H. Chen. <span class="agentic-equal-note">* Equal contribution</span></p>
+            <p class="agentic-abstract">A scalable navigation model with a reconfigurable observation strategy, allowing a high-level planner to switch task modes and context strategies during long-horizon execution.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2606.18112" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
+
+          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models</h3>
+            <p class="agentic-authors">H. Yuan*, Z. Liang*, A. Chen*, Y. Wang*, H. Li*, P. Lin*, Y. Huang*, <strong class="agentic-self-author">Z. Lei*</strong>, T. Zhang*, J. Zhang, J. Zhang, J. Fan, G. Zhou, Q. Peng, C. Lv, X. Chen, A. Yang, F. Huang, J. Lin, D. Liu, J. Zhou, C. Wu, X.-H. Chen. <span class="agentic-equal-note">* Equal contribution</span></p>
+            <p class="agentic-abstract">A generalizable vision-language-action foundation model that aligns heterogeneous manipulation data across representation, motion, and behavior to enable large-scale training and cross-embodiment transfer.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2606.17846" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
+
+          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>Qwen-RobotWorld Technical Report: Unifying Embodied World Modeling through Language-Conditioned Video Generation</h3>
+            <p class="agentic-authors">J. Zhang, X. Chen, A. Chen, et al.</p>
+            <p class="agentic-abstract">A language-conditioned video world model that predicts physically grounded futures across manipulation, autonomous driving, navigation, and human-to-robot transfer.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2606.17030" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
+
+          <article class="agentic-paper" data-agentic-tags="Embodied AI" data-agentic-related-url="https://qwen.ai/blog?id=qwen-robotmanip" data-agentic-related-label="Qwen Blog">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-embodied">Embodied AI</span></div><span class="agentic-paper-year">2026</span></div>
+            <h3>Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments</h3>
+            <p class="agentic-authors">Q. Wang, M. Li, J. Guan, et al.</p>
+            <p class="agentic-abstract">A unified embodied foundation model for manipulation, navigation, and trajectory prediction, extending vision-language reasoning into continuous action generation across robot embodiments.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2605.30280" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
+
+          <article class="agentic-paper" data-agentic-tags="RSI">
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-rsi">RSI</span></div><span class="agentic-paper-year">2025</span></div>
+            <h3>Bohrium + SciMaster: Building the Infrastructure and Ecosystem for Agentic Science at Scale</h3>
+            <p class="agentic-authors">L. Zhang, S. Chen, Y. Cai, et al.</p>
+            <p class="agentic-abstract">An infrastructure-and-orchestration stack for traceable, reproducible long-horizon scientific workflows, turning diverse scientific assets into reusable agent-ready capabilities.</p>
+            <a class="agentic-paper-link" href="https://arxiv.org/abs/2512.20469" target="_blank" rel="noopener">Read paper &#8599;</a>
+          </article>
         </div>
       </div>
     </section>
@@ -414,6 +455,6 @@
   </footer>
 
 </div>
-  <script src="assets/site.js?v=20260901a" defer></script>
+  <script src="assets/site.js?v=20261020a" defer></script>
 </body>
 </html>

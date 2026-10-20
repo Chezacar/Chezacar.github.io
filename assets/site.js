@@ -3,14 +3,20 @@
   if (!root) return;
   const filters = root.querySelectorAll('[data-agentic-filter]');
   const papers = root.querySelectorAll('[data-agentic-tags]');
-  const latestPapers = root.querySelectorAll('.agentic-latest-grid [data-agentic-tags]');
-  const morePapers = root.querySelectorAll('[data-agentic-more-panel] [data-agentic-tags]');
-  const count = root.querySelector('[data-agentic-count]');
-  const more = root.querySelector('[data-agentic-more]');
-  const moreToggle = root.querySelector('[data-agentic-more-toggle]');
-  const morePanel = root.querySelector('[data-agentic-more-panel]');
-  const moreLabel = root.querySelector('[data-agentic-more-label]');
-  const moreCount = root.querySelector('[data-agentic-more-count]');
+  const sections = [...root.querySelectorAll('[data-agentic-publication-section]')].map((section) => ({
+    element: section,
+    itemLabel: section.dataset.agenticItemLabel,
+    papers: [...section.querySelectorAll('[data-agentic-tags]')],
+    latestPapers: [...section.querySelectorAll('.agentic-latest-grid [data-agentic-tags]')],
+    morePapers: [...section.querySelectorAll('[data-agentic-more-panel] [data-agentic-tags]')],
+    count: section.querySelector('[data-agentic-count]'),
+    empty: section.querySelector('[data-agentic-empty]'),
+    more: section.querySelector('[data-agentic-more]'),
+    moreToggle: section.querySelector('[data-agentic-more-toggle]'),
+    morePanel: section.querySelector('[data-agentic-more-panel]'),
+    moreLabel: section.querySelector('[data-agentic-more-label]'),
+    moreCount: section.querySelector('[data-agentic-more-count]'),
+  }));
   const paperDialog = root.querySelector('[data-agentic-paper-dialog]');
   const dialogClose = root.querySelector('[data-agentic-dialog-close]');
   const dialogTags = root.querySelector('[data-agentic-dialog-tags]');
@@ -24,20 +30,23 @@
   const dialogRelatedLabel = root.querySelector('[data-agentic-dialog-related-label]');
   let lastDialogTrigger = null;
 
-  const publicationLabel = (value) => `${value} publication${value === 1 ? '' : 's'}`;
+  const publicationLabel = (value, label) => `${value} ${label}${value === 1 ? '' : 's'}`;
 
-  const setMoreOpen = (open) => {
+  const setMoreOpen = (section, open) => {
+    const { moreToggle, morePanel, moreLabel, itemLabel } = section;
     if (!moreToggle || !morePanel) return;
     moreToggle.setAttribute('aria-expanded', String(open));
     morePanel.hidden = !open;
-    if (moreLabel) moreLabel.textContent = open ? 'Hide additional research' : 'More research';
+    if (moreLabel) moreLabel.textContent = open ? `Hide older ${itemLabel}s` : `More ${itemLabel}s`;
   };
 
-  if (moreToggle) {
-    moreToggle.addEventListener('click', () => {
-      setMoreOpen(moreToggle.getAttribute('aria-expanded') !== 'true');
-    });
-  }
+  sections.forEach((section) => {
+    if (section.moreToggle) {
+      section.moreToggle.addEventListener('click', () => {
+        setMoreOpen(section, section.moreToggle.getAttribute('aria-expanded') !== 'true');
+      });
+    }
+  });
 
   if (paperDialog && typeof paperDialog.showModal === 'function') {
     papers.forEach((paper) => {
@@ -102,26 +111,30 @@
   filters.forEach((filter) => {
     filter.addEventListener('click', () => {
       const selected = filter.dataset.agenticFilter;
-      let visible = 0;
 
       filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
       papers.forEach((paper) => {
         const tags = paper.dataset.agenticTags.split(',');
         const show = selected === 'all' || tags.includes(selected);
         paper.hidden = !show;
-        if (show) visible += 1;
       });
 
-      const visibleLatest = [...latestPapers].filter((paper) => !paper.hidden).length;
-      const visibleMore = [...morePapers].filter((paper) => !paper.hidden).length;
+      sections.forEach((section) => {
+        const visible = section.papers.filter((paper) => !paper.hidden).length;
+        const visibleLatest = section.latestPapers.filter((paper) => !paper.hidden).length;
+        const visibleMore = section.morePapers.filter((paper) => !paper.hidden).length;
 
-      count.textContent = selected === 'all'
-        ? `${visibleLatest} latest · ${visible} total`
-        : publicationLabel(visible);
-      if (moreCount) moreCount.textContent = publicationLabel(visibleMore);
-      if (more) more.hidden = visibleMore === 0;
-      setMoreOpen(selected !== 'all' && visibleMore > 0);
-      root.querySelector('#agentic-publications').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        section.count.textContent = selected === 'all' && section.more
+          ? `${visibleLatest} latest · ${visible} total`
+          : publicationLabel(visible, section.itemLabel);
+        section.empty.hidden = visible > 0;
+        section.element.querySelector('.agentic-latest-grid').hidden = visibleLatest === 0;
+        if (section.moreCount) section.moreCount.textContent = publicationLabel(visibleMore, section.itemLabel);
+        if (section.more) section.more.hidden = visibleMore === 0;
+        setMoreOpen(section, selected !== 'all' && visibleMore > 0);
+      });
+      const firstMatch = sections.find((section) => section.papers.some((paper) => !paper.hidden));
+      if (firstMatch) firstMatch.element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 })();

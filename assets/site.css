@@ -403,6 +403,22 @@ body { margin: 0; overflow-x: hidden; background: #ffffff; }
   background: var(--agentic-surface);
 }
 
+#zixing-agentic-research .agentic-publications + .agentic-publications {
+  padding-top: 0;
+}
+
+#zixing-agentic-research .agentic-publication-empty {
+  margin: 0;
+  color: var(--agentic-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#zixing-agentic-research .agentic-section-divider {
+  margin: 0 8px;
+  color: var(--agentic-secondary);
+}
+
 #zixing-agentic-research .agentic-publication-head {
   display: grid;
   grid-template-columns: 1fr auto;
