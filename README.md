@@ -1,6 +1,6 @@
 # Zixing Lei — Personal Research Website
 
-A static research website hosted with GitHub Pages. The homepage focuses on three research directions: Recursive Self-Improvement (RSI), Reinforcement Learning (RL), and Embodied AI.
+A static research website hosted with GitHub Pages. The homepage focuses on robot use agents, foundation models, and reinforcement learning (RL).
 
 ## Local preview
 
@@ -22,13 +22,13 @@ Then open `http://127.0.0.1:8000/`.
 
 ## Updating publications
 
-Add or edit an `<article class="agentic-paper">` block in the appropriate section of `index.html`: **Papers** (`#agentic-publications`) for research papers, including preprints, or **Technical Reports** (`#agentic-technical-reports`) for the Qwen model suite and Bohrium + SciMaster system reports. Use a comma-separated `data-agentic-tags` value containing one or more of:
+Add or edit an `<article class="agentic-paper">` block in the appropriate section of `index.html`: **Papers** (`#agentic-publications`) for research papers, including preprints, or **Technical Reports** (`#agentic-technical-reports`) for the Qwen model suite and Bohrium + SciMaster system reports. Use a comma-separated `data-agentic-tags` value containing the applicable research directions:
 
-- `RSI`
+- `Robot Use Agents`
+- `Foundation Models`
 - `RL`
-- `Embodied AI`
 
-Keep the visible tag elements in sync with `data-agentic-tags` so filtering and labels agree.
+Keep the visible tag elements in sync with `data-agentic-tags` so filtering and labels agree. Use `data-agentic-tags=""` for work that appears only under **All work**.
 
 Keep entries in newest-first order, with the six latest papers in `.agentic-latest-grid` and older papers in the archive. Update the initial section and archive counts when adding entries; filters calculate their own counts within each section.
 
