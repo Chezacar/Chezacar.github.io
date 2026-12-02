@@ -124,14 +124,12 @@
         const visibleLatest = section.latestPapers.filter((paper) => !paper.hidden).length;
         const visibleMore = section.morePapers.filter((paper) => !paper.hidden).length;
 
-        section.count.textContent = selected === 'all' && section.more
-          ? `${visibleLatest} latest · ${visible} total`
-          : publicationLabel(visible, section.itemLabel);
+        section.count.textContent = publicationLabel(visible, section.itemLabel);
         section.empty.hidden = visible > 0;
         section.element.querySelector('.agentic-latest-grid').hidden = visibleLatest === 0;
         if (section.moreCount) section.moreCount.textContent = publicationLabel(visibleMore, section.itemLabel);
         if (section.more) section.more.hidden = visibleMore === 0;
-        setMoreOpen(section, selected !== 'all' && visibleMore > 0);
+        setMoreOpen(section, visibleMore > 0);
       });
       const firstMatch = sections.find((section) => section.papers.some((paper) => !paper.hidden));
       if (firstMatch) firstMatch.element.scrollIntoView({ behavior: 'smooth', block: 'start' });

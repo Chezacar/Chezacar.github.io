@@ -28,7 +28,7 @@ Add or edit an `<article class="agentic-paper">` block in the appropriate sectio
 - `Foundation Models`
 - `RL`
 
-Keep the visible tag elements in sync with `data-agentic-tags` so filtering and labels agree. Use `data-agentic-tags=""` for work that appears only under **All work**.
+The publication filters also include `Autonomous Driving`, `General Digital Agents`, and `Other work`. Keep the visible tag elements in sync with `data-agentic-tags` so filtering and labels agree.
 
 Keep entries in newest-first order, with the six latest papers in `.agentic-latest-grid` and older papers in the archive. Update the initial section and archive counts when adding entries; filters calculate their own counts within each section.
 

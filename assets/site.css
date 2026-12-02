@@ -560,6 +560,9 @@ body { margin: 0; overflow-x: hidden; background: #ffffff; }
 #zixing-agentic-research .agentic-tag-foundation { background: var(--agentic-foundation-soft); color: var(--agentic-foundation); }
 #zixing-agentic-research .agentic-tag-rl { background: var(--agentic-rl-soft); color: var(--agentic-rl); }
 #zixing-agentic-research .agentic-tag-robot { background: var(--agentic-robot-soft); color: var(--agentic-robot); }
+#zixing-agentic-research .agentic-tag-driving { background: #fff0de; color: #8a4b13; }
+#zixing-agentic-research .agentic-tag-digital { background: #f9eaf2; color: #8b3c69; }
+#zixing-agentic-research .agentic-tag-other { background: var(--agentic-surface); color: var(--agentic-secondary); }
 #zixing-agentic-research .agentic-paper-year { flex: none; color: var(--agentic-secondary); font-size: 12px; }
 
 #zixing-agentic-research .agentic-paper h3 {
