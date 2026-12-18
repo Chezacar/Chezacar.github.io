@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://chezacar.github.io/">
   <link rel="icon" type="image/png" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_32x32_fill_lanczos_center_3.png">
   <link rel="apple-touch-icon" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_180x180_fill_lanczos_center_3.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261218c">
+  <link rel="stylesheet" href="assets/site.css?v=20261218d">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zixing Lei | Agentic AI Research">
   <meta property="og:description" content="Research in robot use agents, foundation models, and reinforcement learning.">
@@ -64,33 +64,51 @@
 
   <main id="agentic-top">
     <section class="agentic-hero" aria-labelledby="agentic-hero-title">
-      <div class="agentic-mountain-backdrop" aria-hidden="true">
-        <video class="agentic-mountain-video" autoplay muted loop playsinline preload="metadata">
-          <source src="media/snow-mountain-hero-motion-wide.mp4" type="video/mp4" media="(min-aspect-ratio: 7/5)">
-          <source src="media/snow-mountain-hero-motion.mp4?v=20260831m" type="video/mp4">
-        </video>
-      </div>
       <div class="agentic-width agentic-hero-inner">
         <div class="agentic-hero-copy">
-          <p class="agentic-identity">Zixing &ldquo;Elwood&rdquo; Lei &middot; PhD Student, Shanghai Jiao Tong University &middot; <a class="agentic-identity-link" href="https://scholar.google.com/citations?user=4r3VI9EAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar &#8599;</a></p>
-          <h1 id="agentic-hero-title">Agents that improve, explore, and act.</h1>
-          <p class="agentic-intro">Supervised by Prof. Siheng Chen, I focus on robot use agents, foundation models, and reinforcement learning (RL).</p>
-          <div class="agentic-filter-bar" aria-label="Filter publications by research direction">
-            <span class="agentic-filter-label">Explore by direction</span>
-            <button class="agentic-filter" type="button" data-agentic-filter="all" aria-pressed="true">All work</button>
-            <button class="agentic-filter" type="button" data-agentic-filter="Robot Use Agents" aria-pressed="false">Robot Use Agents</button>
-            <button class="agentic-filter" type="button" data-agentic-filter="Foundation Models" aria-pressed="false">Foundation Models</button>
-            <button class="agentic-filter" type="button" data-agentic-filter="RL" aria-pressed="false">RL</button>
-            <button class="agentic-filter" type="button" data-agentic-filter="Autonomous Driving" aria-pressed="false">Autonomous Driving</button>
-            <button class="agentic-filter" type="button" data-agentic-filter="General Digital Agents" aria-pressed="false">General Digital Agents</button>
-            <button class="agentic-filter" type="button" data-agentic-filter="Other work" aria-pressed="false">Other work</button>
+          <div class="agentic-identity">
+            <img class="agentic-portrait" src="media/zixing-portrait.webp?v=20261202" width="800" height="800" alt="Zixing Lei holding a snowboard at a ski resort" fetchpriority="high">
+            <div>
+              <strong>Zixing &ldquo;Elwood&rdquo; Lei</strong>
+              <p>PhD Student, Shanghai Jiao Tong University</p>
+              <a class="agentic-identity-link" href="https://scholar.google.com/citations?user=4r3VI9EAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">Google Scholar &#8599;</a>
+            </div>
           </div>
+          <h1 id="agentic-hero-title">Agents that improve,<br><span>explore, and act.</span></h1>
+          <p class="agentic-intro">I study how generalist agents help robots learn from their own attempts. My research with Prof. Siheng Chen focuses on robot use agents, foundation models, and reinforcement learning.</p>
         </div>
-        <figure class="agentic-portrait">
-          <img src="media/zixing-portrait.webp?v=20261202" width="800" height="800" alt="Zixing Lei holding a snowboard at a ski resort" fetchpriority="high">
+        <figure class="agentic-demo" aria-label="A robot misses a block. A generalist agent corrects the grasp, and the robot moves the block in both directions.">
+          <video muted loop playsinline preload="none" width="1152" height="960" poster="media/grasp-loop.webp" aria-hidden="true">
+            <source src="media/grasp-loop.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <span class="agentic-demo-label">Learning from feedback</span>
+            <span class="agentic-demo-stages" aria-hidden="true">
+              <span data-start="0">The gripper misses the block.</span>
+              <span data-start="3.1" hidden>The agent revises the grasp point.</span>
+              <span data-start="6.45" hidden>The robot grasps and places the block.</span>
+              <span data-start="10.8" hidden>The robot adapts to a new position.</span>
+            </span>
+            <button class="agentic-demo-control" type="button" aria-label="Play animation" hidden>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path class="play" d="M4 2l10 6-10 6z"/>
+                <path class="pause" d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/>
+              </svg>
+            </button>
+          </figcaption>
         </figure>
       </div>
     </section>
+    <div class="agentic-width agentic-filter-bar" role="group" aria-label="Filter publications by research direction">
+      <span class="agentic-filter-label">Explore by direction</span>
+      <button class="agentic-filter" type="button" data-agentic-filter="all" aria-pressed="true">All work</button>
+      <button class="agentic-filter" type="button" data-agentic-filter="Robot Use Agents" aria-pressed="false">Robot Use Agents</button>
+      <button class="agentic-filter" type="button" data-agentic-filter="Foundation Models" aria-pressed="false">Foundation Models</button>
+      <button class="agentic-filter" type="button" data-agentic-filter="RL" aria-pressed="false">RL</button>
+      <button class="agentic-filter" type="button" data-agentic-filter="Autonomous Driving" aria-pressed="false">Autonomous Driving</button>
+      <button class="agentic-filter" type="button" data-agentic-filter="General Digital Agents" aria-pressed="false">General Digital Agents</button>
+      <button class="agentic-filter" type="button" data-agentic-filter="Other work" aria-pressed="false">Other work</button>
+    </div>
 
     <section class="agentic-pillars" id="agentic-directions" aria-labelledby="agentic-directions-title">
       <div class="agentic-width">
@@ -157,8 +175,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Robot Use Agents,Foundation Models" data-agentic-related-url="navmcp/" data-agentic-related-label="Project page">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-robot">Robot Use Agents</span><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
-            <p class="agentic-paper-venue">AAAI</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">AAAI</span><span class="agentic-tag agentic-tag-robot">Robot Use Agents</span><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>Scaffolding Foundation Models into Physical-World Agents Pushes the Frontier of Long-Horizon Navigation</h3>
             <p class="agentic-authors"><strong class="agentic-self-author">Z. Lei<sup>*</sup></strong>, G.&nbsp;Zhou<sup>*</sup>, X.-H.&nbsp;Chen<sup>*</sup>, J.&nbsp;Zhang, Y.&nbsp;Huang, H.&nbsp;Yin, H.&nbsp;Yuan, Q.&nbsp;Wu, W.&nbsp;Li, S.&nbsp;Chen.</p>
             <p class="agentic-abstract">NavMCP scaffolds a VLM reasoning agent with a navigation foundation model through intent, observation, and memory, enabling persistent long-horizon embodied exploration without retraining and achieving state-of-the-art EQA and strong real-robot results.</p>
@@ -167,8 +184,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Foundation Models" data-agentic-related-url="https://www.youtube.com/watch?v=x8_icElQ3qs" data-agentic-related-label="Watch video">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
-            <p class="agentic-paper-venue">CoRL Spotlight</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">CoRL Spotlight</span><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>Ego2Robot: Scalable Robot Data Synthesis from Egocentric Human Data</h3>
             <p class="agentic-authors">Y.&nbsp;Wang<sup>*</sup>, P.&nbsp;Lin<sup>*</sup>, X.-H.&nbsp;Chen<sup>*</sup>, H.&nbsp;Yuan, Z.&nbsp;Liang, Y.&nbsp;Huang, A.&nbsp;Chen, <strong class="agentic-self-author">Z. Lei</strong>, J.&nbsp;Zhang, T.&nbsp;Zhang, H.&nbsp;Li, T.&nbsp;Zhang, C.&nbsp;Xiao, Z.&nbsp;Jiao, Q.&nbsp;Jin.</p>
             <p class="agentic-abstract">A scalable pipeline that turns egocentric human manipulation videos into 18,561 hours of robot training data across 15 morphologies, improving out-of-distribution generalization for vision-language-action models.</p>
@@ -177,8 +193,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Robot Use Agents,Foundation Models">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-robot">Robot Use Agents</span><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
-            <p class="agentic-paper-venue">ICLR</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">ICLR</span><span class="agentic-tag agentic-tag-robot">Robot Use Agents</span><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models</h3>
             <p class="agentic-authors"><strong class="agentic-self-author">Z. Lei<sup>*</sup></strong>, C.&nbsp;Liu<sup>*</sup>, Y.&nbsp;Xiong, M.&nbsp;Xiong, Y.&nbsp;Ding, Z.&nbsp;Zhang, W.&nbsp;Li, S.&nbsp;Chen.</p>
             <p class="agentic-abstract">VLAs-as-Tools separates temporal reasoning from local physical execution, enabling high-level agents to plan, select specialized VLA tools, monitor progress, and recover over long horizons.</p>
@@ -208,8 +223,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Foundation Models">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
-            <p class="agentic-paper-venue">ICML AI4Physics Workshop</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">ICML AI4Physics Workshop</span><span class="agentic-tag agentic-tag-foundation">Foundation Models</span></div><span class="agentic-paper-year">2026</span></div>
             <h3>PRL-Bench: A Comprehensive Benchmark Evaluating LLMs&rsquo; Capabilities in Frontier Physics Research</h3>
             <p class="agentic-authors" data-author-count="22">T.&nbsp;Miao, W.&nbsp;Jin, M.&nbsp;Zhang, J.&nbsp;Tan, Y.&nbsp;Hu, <span class="agentic-extra-authors">T.&nbsp;Guo, J.&nbsp;Zhang, Y.&nbsp;Wang, W.&nbsp;Li, Y.&nbsp;Gao, S.&nbsp;Chen, W.&nbsp;Jiang, Y.&nbsp;Hu</span>, <strong class="agentic-self-author">Z. Lei</strong>, <span class="agentic-extra-authors">X.&nbsp;Pang, Z.&nbsp;Liu, Y.&nbsp;Zhang, L.&nbsp;Zhang, K.&nbsp;Chen, W.&nbsp;Wang, W.&nbsp;E</span>, S.&nbsp;Chen.</p>
             <p class="agentic-abstract">A benchmark that reconstructs end-to-end physics research workflows to evaluate long-horizon reasoning, autonomous exploration, and objectively verifiable scientific outcomes.</p>
@@ -241,8 +255,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Autonomous Driving">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2024</span></div>
-            <p class="agentic-paper-venue">IEEE T-IV</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">IEEE T-IV</span><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2024</span></div>
             <h3>Interruption-Aware Cooperative Perception for V2X Communication-Aided Autonomous Driving</h3>
             <p class="agentic-authors">S.&nbsp;Ren, <strong class="agentic-self-author">Z. Lei</strong>, Z.&nbsp;Wang, M.&nbsp;Dianati, Y.&nbsp;Wang, S.&nbsp;Chen, W.&nbsp;Zhang.</p>
             <p class="agentic-abstract">A communication-adaptive spatiotemporal recovery framework that uses historical information, knowledge distillation, and curriculum learning to restore cooperative perception under V2X interruptions.</p>
@@ -250,8 +263,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Autonomous Driving">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2024</span></div>
-            <p class="agentic-paper-venue">ICRA</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">ICRA</span><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2024</span></div>
             <h3>Robust Collaborative Perception without External Localization and Clock Devices</h3>
             <p class="agentic-authors"><strong class="agentic-self-author">Z. Lei</strong>, Z.&nbsp;Ni, R.&nbsp;Han, S.&nbsp;Tang, C.&nbsp;Feng, S.&nbsp;Chen, Y.&nbsp;Wang.</p>
             <p class="agentic-abstract">FreeAlign estimates relative pose and timing from shared object geometry, enabling robust collaborative perception without relying on external localization or clock signals.</p>
@@ -267,8 +279,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Other work">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-other">Other work</span></div><span class="agentic-paper-year">2023</span></div>
-            <p class="agentic-paper-venue">NeurIPS</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">NeurIPS</span><span class="agentic-tag agentic-tag-other">Other work</span></div><span class="agentic-paper-year">2023</span></div>
             <h3>Emergent Communication in Interactive Sketch Question Answering</h3>
             <p class="agentic-authors"><strong class="agentic-self-author">Z. Lei</strong>, Y.&nbsp;Zhang, Y.&nbsp;Xiong, S.&nbsp;Chen.</p>
             <p class="agentic-abstract">An interactive sketch question-answering task and multi-round emergent communication system balancing answer accuracy, drawing complexity, and human interpretability.</p>
@@ -276,8 +287,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Autonomous Driving">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2022</span></div>
-            <p class="agentic-paper-venue">NeurIPS</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">NeurIPS</span><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2022</span></div>
             <h3>Where2comm: Communication-Efficient Collaborative Perception via Spatial Confidence Maps</h3>
             <p class="agentic-authors">Y.&nbsp;Hu, S.&nbsp;Fang, <strong class="agentic-self-author">Z. Lei</strong>, Y.&nbsp;Zhong, S.&nbsp;Chen.</p>
             <p class="agentic-abstract">Spatial confidence maps identify perceptually critical regions to share, preserving multi-agent perception performance while dramatically reducing communication.</p>
@@ -285,8 +295,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Autonomous Driving">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2022</span></div>
-            <p class="agentic-paper-venue">ECCV</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">ECCV</span><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2022</span></div>
             <h3>Latency-Aware Collaborative Perception</h3>
             <p class="agentic-authors"><strong class="agentic-self-author">Z. Lei</strong>, S.&nbsp;Ren, Y.&nbsp;Hu, W.&nbsp;Zhang, S.&nbsp;Chen.</p>
             <p class="agentic-abstract">SyncNet compensates asynchronous features through attention-based estimation and time modulation, improving collaborative perception under communication latency.</p>
@@ -294,8 +303,7 @@
           </article>
 
           <article class="agentic-paper" data-agentic-tags="Autonomous Driving">
-            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2022</span></div>
-            <p class="agentic-paper-venue">IJCAI AI4AD Workshop</p>
+            <div class="agentic-paper-top"><div class="agentic-paper-tags"><span class="agentic-paper-venue">IJCAI AI4AD Workshop</span><span class="agentic-tag agentic-tag-driving">Autonomous Driving</span></div><span class="agentic-paper-year">2022</span></div>
             <h3>Robust Collaborative Perception against Communication Interruption</h3>
             <p class="agentic-authors">S.&nbsp;Ren, <strong class="agentic-self-author">Z. Lei</strong>, Z.&nbsp;Wang, S.&nbsp;Chen, W.&nbsp;Zhang.</p>
             <p class="agentic-abstract">A study of communication disruptions in collaborative perception that recovers missing information from historical observations to maintain robust detection performance.</p>
@@ -442,7 +450,6 @@
         <div class="agentic-paper-tags" data-agentic-dialog-tags></div>
         <span class="agentic-paper-year" data-agentic-dialog-year></span>
       </div>
-      <p class="agentic-paper-venue" data-agentic-dialog-venue></p>
       <h2 id="agentic-dialog-title" data-agentic-dialog-title></h2>
       <section class="agentic-dialog-section" aria-labelledby="agentic-dialog-authors-label">
         <h3 class="agentic-dialog-section-label" id="agentic-dialog-authors-label">Authors</h3>
@@ -472,6 +479,6 @@
   </footer>
 
 </div>
-  <script src="assets/site.js?v=20261218b" defer></script>
+  <script src="assets/site.js?v=20261218d" defer></script>
 </body>
 </html>

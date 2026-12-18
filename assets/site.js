@@ -1,6 +1,61 @@
 (() => {
   const root = document.getElementById('zixing-agentic-research');
   if (!root) return;
+  // Play the example only while it is visible. Explicit pause overrides autoplay.
+  const demo = root.querySelector('.agentic-demo');
+  if (demo) {
+    const video = demo.querySelector('video');
+    const control = demo.querySelector('button');
+    const stages = [...demo.querySelectorAll('[data-start]')];
+    const segments = stages.map((stage) => {
+      const segment = document.createElement('i');
+      stage.parentElement.append(segment);
+      return segment;
+    });
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let enabled = !reducedMotion.matches;
+    let inView = false;
+
+    const updatePlayback = () => {
+      if (!enabled || !inView || document.hidden) video.pause();
+      else video.play().catch(() => {}); // The poster and play button remain available.
+    };
+    const showStage = () => {
+      const current = stages.filter((stage) => video.currentTime >= Number(stage.dataset.start)).pop();
+      stages.forEach((stage, i) => {
+        stage.hidden = stage !== current;
+        segments[i].classList.toggle('active', stage === current);
+      });
+    };
+    const updateControl = () => {
+      control.classList.toggle('playing', !video.paused);
+      control.setAttribute('aria-label', video.paused ? 'Play animation' : 'Pause animation');
+    };
+
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      enabled = video.paused;
+      updatePlayback();
+    });
+    video.addEventListener('playing', () => {
+      demo.classList.add('started');
+      showStage();
+      updateControl();
+    });
+    video.addEventListener('pause', updateControl);
+    video.addEventListener('timeupdate', showStage);
+    video.addEventListener('error', () => { control.hidden = true; });
+    reducedMotion.addEventListener('change', () => {
+      enabled = !reducedMotion.matches;
+      updatePlayback();
+    });
+    document.addEventListener('visibilitychange', updatePlayback);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updatePlayback();
+    }).observe(demo);
+  }
+
   const filters = root.querySelectorAll('[data-agentic-filter]');
   const papers = root.querySelectorAll('[data-agentic-tags]');
   const sections = [...root.querySelectorAll('[data-agentic-publication-section]')].map((section) => ({
@@ -21,7 +76,6 @@
   const dialogClose = root.querySelector('[data-agentic-dialog-close]');
   const dialogTags = root.querySelector('[data-agentic-dialog-tags]');
   const dialogYear = root.querySelector('[data-agentic-dialog-year]');
-  const dialogVenue = root.querySelector('[data-agentic-dialog-venue]');
   const dialogTitle = root.querySelector('[data-agentic-dialog-title]');
   const dialogAuthors = root.querySelector('[data-agentic-dialog-authors]');
   const dialogAbstract = root.querySelector('[data-agentic-dialog-abstract]');
@@ -95,7 +149,6 @@
         lastDialogTrigger = trigger;
         dialogTags.innerHTML = tags ? tags.innerHTML : '';
         dialogYear.textContent = year ? year.textContent : '';
-        dialogVenue.textContent = paper.querySelector('.agentic-paper-venue')?.textContent || '';
         dialogTitle.textContent = title;
         dialogAuthors.innerHTML = fullAuthors;
         dialogAbstract.textContent = abstract.textContent;
