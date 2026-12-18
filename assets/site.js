@@ -21,6 +21,7 @@
   const dialogClose = root.querySelector('[data-agentic-dialog-close]');
   const dialogTags = root.querySelector('[data-agentic-dialog-tags]');
   const dialogYear = root.querySelector('[data-agentic-dialog-year]');
+  const dialogVenue = root.querySelector('[data-agentic-dialog-venue]');
   const dialogTitle = root.querySelector('[data-agentic-dialog-title]');
   const dialogAuthors = root.querySelector('[data-agentic-dialog-authors]');
   const dialogAbstract = root.querySelector('[data-agentic-dialog-abstract]');
@@ -72,6 +73,7 @@
         lastDialogTrigger = trigger;
         dialogTags.innerHTML = tags ? tags.innerHTML : '';
         dialogYear.textContent = year ? year.textContent : '';
+        dialogVenue.textContent = paper.querySelector('.agentic-paper-venue')?.textContent || '';
         dialogTitle.textContent = title;
         dialogAuthors.innerHTML = authors.innerHTML;
         dialogAbstract.textContent = abstract.textContent;
