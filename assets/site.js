@@ -50,7 +50,7 @@
   });
 
   if (paperDialog && typeof paperDialog.showModal === 'function') {
-    papers.forEach((paper) => {
+    papers.forEach((paper, index) => {
       const heading = paper.querySelector('h3');
       const tags = paper.querySelector('.agentic-paper-tags');
       const year = paper.querySelector('.agentic-paper-year');
@@ -60,6 +60,28 @@
       if (!heading || !authors || !abstract || !link) return;
 
       const title = heading.textContent.trim();
+      const fullAuthors = authors.innerHTML;
+      // Only collapse explicitly grouped names. Keep co-first authors and Z. Lei visible.
+      const extraAuthors = [...authors.querySelectorAll('.agentic-extra-authors')];
+      if (extraAuthors.length) {
+        const groups = extraAuthors.map((group) => group.textContent);
+        const toggle = document.createElement('button');
+        authors.id = `agentic-authors-${index}`;
+        toggle.className = 'agentic-author-toggle';
+        toggle.type = 'button';
+        toggle.setAttribute('aria-controls', authors.id);
+        const showAll = (expanded) => {
+          extraAuthors.forEach((group, i) => {
+            group.textContent = expanded ? groups[i] : '…';
+          });
+          toggle.setAttribute('aria-expanded', String(expanded));
+          toggle.textContent = expanded ? 'Show fewer authors' : `Show all ${authors.dataset.authorCount} authors`;
+        };
+        showAll(false);
+        toggle.addEventListener('click', () => showAll(toggle.getAttribute('aria-expanded') !== 'true'));
+        authors.after(toggle);
+      }
+
       const trigger = document.createElement('button');
       trigger.className = 'agentic-paper-title-trigger';
       trigger.type = 'button';
@@ -75,7 +97,7 @@
         dialogYear.textContent = year ? year.textContent : '';
         dialogVenue.textContent = paper.querySelector('.agentic-paper-venue')?.textContent || '';
         dialogTitle.textContent = title;
-        dialogAuthors.innerHTML = authors.innerHTML;
+        dialogAuthors.innerHTML = fullAuthors;
         dialogAbstract.textContent = abstract.textContent;
         dialogLink.href = link.href;
         const isArxiv = new URL(link.href).hostname.endsWith('arxiv.org');
