@@ -35,66 +35,200 @@
     const stages = [...demo.querySelectorAll('[data-start]')];
     const status = demo.querySelector('[data-signal]');
     const caption = demo.querySelector('.agentic-demo-label');
-    // A small illustrative policy over complete insertion plans. Each plan has
-    // a fixed simulated return. The scene is pre-rendered, the chart is computed here.
+    // Illustrative event-level model. The 3D motion is choreographed, not robot telemetry.
     const plans = [
       { align: true, lock: true },
       { align: true, lock: false },
       { align: false, lock: false }
     ];
-    const rewards = plans.map(plan => !plan.align ? -1 : plan.lock ? 1 : -0.25);
+    function simulate(plan, socket) {
+      const error = plan.align ? socket.sensorError : socket.offset;
+      const seated = Math.abs(error) <= socket.clearance;
+      const locked = seated && plan.lock && socket.torque >= socket.resistance;
+      return { error, contact: !seated, seated, rebound: seated && !locked, locked };
+    }
+    const fixture = { offset: 90, sensorError: 0, clearance: 5, torque: 1, resistance: .8 };
+    const failures = [simulate(plans[2], fixture), simulate(plans[1], fixture)];
+    // Rule-based diagnosis maps failed contact and lost retention to reward terms.
+    function designReward(traces) {
+      const jam = traces.some(row => row.contact && Math.abs(row.error) > fixture.clearance);
+      const slip = traces.some(row => row.seated && row.rebound);
+      return { contact: jam ? -1 : 0, seated: jam ? .25 : 0, rebound: slip ? -.5 : 0, locked: slip ? .75 : 0 };
+    }
+    const terms = designReward(failures);
+    const reward = events => Object.entries(terms).reduce((r, [event, value]) => r + (events[event] ? value : 0), 0);
     const chart = demo.querySelector('.agentic-policy');
     const bars = [...chart.querySelectorAll('div')];
     const slider = chart.querySelector('input');
     const steps = Number(slider.max);
+    const diagnosis = demo.querySelector('.agentic-diagnosis');
+    const design = demo.querySelector('.agentic-rewards');
+    const rules = [...design.querySelectorAll('span')];
+    Object.values(terms).forEach((value, i) => {
+      rules[i].querySelector('b').textContent = (value > 0 ? '+' : '−') + Math.abs(value);
+      rules[i].classList.toggle('positive', value > 0);
+    });
+
+    // Reproducible domain randomization. Average returns over increasingly large batches,
+    // then take the exact categorical policy gradient for those mean returns.
+    let seed = 1729;
+    const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
     const training = [];
     let logits = plans.map(() => 0);
-    for (let step = 0; step <= steps; step++) {
-      const weights = logits.map(Math.exp);
-      const sum = weights.reduce((a, b) => a + b);
-      const policy = weights.map(weight => weight / sum);
-      training.push(policy);
-      // Exact gradient of the expected return under a categorical softmax policy.
-      const expected = policy.reduce((mean, prob, i) => mean + prob * rewards[i], 0);
-      logits = logits.map((logit, i) => logit + 0.54 * policy[i] * (rewards[i] - expected));
+    function trainTo(step) {
+      while (training.length <= step) {
+        const i = training.length;
+        const batch = i < 2 ? 1 : i < 6 ? 4 : i < 9 ? 16 : i < 12 ? 64 : 256;
+        const weights = logits.map(Math.exp);
+        const total = weights.reduce((a, b) => a + b);
+        const policy = weights.map(w => w / total);
+        training.push({ policy, batch });
+        if (i === steps) break;
+        const returns = plans.map(() => 0);
+        for (let j = 0; j < batch; j++) {
+          const socket = {
+            offset: random() * 180 - 90,
+            sensorError: random() * 8 - 4,
+            clearance: 3 + 4 * random(),
+            torque: 1,
+            resistance: .62 + .4 * random()
+          };
+          plans.forEach((plan, k) => { returns[k] += reward(simulate(plan, socket)) / batch; });
+        }
+        const mean = policy.reduce((r, p, k) => r + p * returns[k], 0);
+        logits = logits.map((logit, k) => logit + .54 * policy[k] * (returns[k] - mean));
+      }
+      return training[step];
     }
+    const updateStart = 18.58;
+    const updateLength = 5.35;
     function updatePolicy(step) {
+      const { policy, batch } = trainTo(step);
       slider.value = step;
       slider.nextElementSibling.textContent = step + '/' + steps;
       bars.forEach((bar, i) => {
-        const width = (training[step][i] * 100).toFixed(1) + '%';
+        const width = (policy[i] * 100).toFixed(1) + '%';
         bar.querySelector('output').textContent = width;
         bar.style.setProperty('--probability', width);
       });
+      status.textContent = 'Scaling RL · ' + batch + (batch === 1 ? ' simulation' : ' simulations');
     }
-    const updateStart = 14.15;
-    const updateLength = 2.21;
     slider.addEventListener('input', () => {
       enabled = false;
       video.pause();
       const step = Number(slider.value);
       updatePolicy(step);
-      video.currentTime = updateStart + (step + 0.25) * updateLength / steps;
+      video.currentTime = updateStart + (step + .25) * updateLength / steps;
     });
+    function validatePolicy() {
+      const {policy} = trainTo(steps);
+      const chosen = plans[policy.indexOf(Math.max(...policy))];
+      return simulate(chosen, { ...fixture, offset: 32 }).locked;
+    }
     const cues = [
-      [0, 'Dual-arm assembly', 'A general agent coordinates both arms.'],
-      [1.4, 'Unlock → Extract', 'One arm removes the old module.'],
-      [2.8, 'Swap modules', 'The other arm brings in its replacement.'],
-      [4.35, 'Trial 1 · Press directly', 'The pins hit the rim of the socket.'],
-      [4.92, 'Misaligned · −1', 'The agent withdraws and rotates the module.', 'feedback'],
-      [6.45, 'Trial 2 · Align only', 'The pins fit, but the spring pushes back.'],
-      [7.59, 'Unlocked · −0.25', 'The module springs out without a twist.', 'memory'],
-      [8.91, 'Trial 3 · Align + lock', 'Press down and turn the module 90°.'],
-      [10.22, 'Secure the latch', 'The left arm tightens the retaining bolt.'],
-      [12.08, 'Power restored · +1', 'The full sequence earns a positive reward.', 'success'],
-      [13.7, 'Policy gradient', 'Simulated rewards guide the policy update.'],
-      [16.36, 'Policy updated', 'The policy now favors aligning and locking.', 'success'],
-      [17.99, 'Transfer · Rotated socket', 'The new socket faces a different direction.'],
-      [20.21, 'Realign the pins', 'The agent adapts the angle before insertion.'],
-      [22.14, 'Press → Twist', 'The module locks on the first try.'],
-      [23.98, 'Fasten the bolt', 'The left arm adjusts to the new bolt position.'],
-      [25.7, 'Power restored · +1', 'The same sequence works on a new fixture.', 'success']
+      [0, 'Coordinate both arms', 'Replace the module and restore power.'],
+      [2.55, 'Inspect the insertion', 'Check pin alignment and insertion depth.'],
+      [4.81, 'Fault 01 · Rim contact', 'The pins hit the rim. Rotate them 90°.', 'feedback'],
+      [6.82, 'Retry after alignment', 'The pins now slide into the slots.'],
+      [8.34, 'Fault 02 · Spring-back', 'The module rebounds. The latch never locked.', 'feedback'],
+      [9.5, 'Real2Sim · Build a twin', 'Reconstruct the socket and replay both faults.'],
+      [11.75, 'Real2Sim · Check the twin', 'Both faults recur in simulation.'],
+      [13.5, 'Design the reward', 'Penalize contact and reward full insertion.'],
+      [15.64, 'Add a retention test', 'Penalize rebound. Reward a secure lock.'],
+      [18.3, 'Scaling RL', 'Vary the angle, clearance and latch resistance.'],
+      [21.63, 'Scaling RL', 'Higher rewards favor the twist-lock plan.'],
+      [24.7, 'Sim2Real · Deploy policy', 'Send the validated plan to both arms.'],
+      [26.88, 'Execute on the robot', 'The socket is now rotated by 32°.'],
+      [29.28, 'Align before pressing', 'Adjust the wrist to the new socket angle.'],
+      [31.26, 'Engage the lock', 'Press down and turn the module 90°.'],
+      [32.85, 'Tighten the bolt', 'The left arm secures the retaining bolt.'],
+      [34.36, 'Verify · Power restored', 'The arms confirm the module stayed locked.', 'success']
     ];
+    // The agent remains in view throughout. Pulses reverse when the robot reports a fault.
+    const canvas = demo.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const points = Array.from({ length: 27 }, (_, i) => {
+      const y = (i + .5) / 13.5 - 1;
+      const r = Math.sqrt(1 - y * y);
+      return [r * Math.cos(i * 2.4), y, r * Math.sin(i * 2.4)];
+    });
+    function drawAgent(time) {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const accent = dark ? '#6ce9ff' : '#006489';
+      const returnSignal = (time >= 4.81 && time < 6.82) || (time >= 8.34 && time < 9.5);
+      const deployment = time >= 24.7 && time < 27.3;
+      const signal = returnSignal ? (dark ? '#ff8d70' : '#c94219') :
+        (deployment || time >= 34.36) ? (dark ? '#49f6b6' : '#00805f') : accent;
+      ctx.clearRect(0, 0, 1080, 900);
+      const dot = (x, y, r, color) => {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.fill();
+      };
+      const x0 = 98, y0 = 83;
+      const network = points.map(([x, y, z]) => {
+        const angle = time * Math.PI / 3;
+        return [x0 + 45 * (x * Math.cos(angle) - z * Math.sin(angle)), y0 + 45 * y, z * Math.cos(angle) + x * Math.sin(angle)];
+      });
+      const light = ctx.createRadialGradient(x0, y0, 0, x0, y0, 77);
+      light.addColorStop(0, accent + '65');
+      light.addColorStop(1, accent + '00');
+      ctx.fillStyle = light;
+      ctx.fillRect(0, 0, 180, 165);
+      ctx.lineWidth = 1.5;
+      network.forEach(([x, y, z], i) => {
+        ctx.beginPath();
+        network.slice(i + 1).forEach(([a, b, c]) => {
+          if (Math.hypot(a - x, b - y, (c - z) * 45) < 43) {
+            ctx.moveTo(x, y);
+            ctx.lineTo(a, b);
+          }
+        });
+        ctx.strokeStyle = accent + (z < 0 ? '63' : 'c0');
+        ctx.stroke();
+        dot(x, y, 3.4 + z * 1.7, accent);
+      });
+      const angle = time * Math.PI;
+      ctx.strokeStyle = signal;
+      ctx.lineWidth = 2.7;
+      ctx.beginPath();
+      ctx.arc(x0, y0, 57, angle, angle + 4.8);
+      ctx.stroke();
+      dot(x0 + 57 * Math.cos(angle), y0 + 57 * Math.sin(angle), 5, signal);
+      if (time > 35.28) return;
+      const destinations = deployment ? [[277, 383], [800, 383]] :
+        time < 3.6 ? [[364, 432], [806, 459]] :
+        time < 9.5 ? [[523, 619]] :
+        time < 11.75 || time > 27.3 ? [[540, 528]] : [[269, 474]];
+      destinations.forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.setLineDash([5, 9]);
+        ctx.lineWidth = 2.9;
+        ctx.strokeStyle = signal + 'b0';
+        ctx.moveTo(x0, y0 + 57);
+        ctx.quadraticCurveTo(x0, y, x, y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (let j = 0; j < 2; j++) {
+          let t = (time * .92 + j / 2) % 1;
+          if (returnSignal || time >= 34.36 || (time > 9.5 && time < 13.5)) t = 1 - t;
+          const dx = x0 + t * t * (x - x0);
+          const dy = y + (1 - t) ** 2 * (y0 + 57 - y);
+          dot(dx, dy, 13, signal + '42');
+          dot(dx, dy, 6, signal);
+        }
+      });
+    }
+    let frame = 0;
+    function animateAgent() {
+      cancelAnimationFrame(frame);
+      drawAgent(video.currentTime);
+      if (!video.paused && !document.hidden) frame = requestAnimationFrame(animateAgent);
+    }
+    video.addEventListener('playing', animateAgent);
+    video.addEventListener('seeked', animateAgent);
+    root.addEventListener('themechange', animateAgent);
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let enabled = !reducedMotion.matches;
     let inView = false;
@@ -107,21 +241,34 @@
     function showStage() {
       if (!video.readyState || video.seeking) return;
       position = video.currentTime;
-      chart.hidden = position < 13.7 || position >= 17.55;
+      const cue = cues.filter(item => position >= item[0]).pop();
+      if (!cue) return;
+      if (cue !== activeCue) {
+        activeCue = cue;
+        status.textContent = cue[1];
+        status.dataset.signal = cue[3] || 'plan';
+        caption.textContent = cue[2];
+        if (cue[0] === 24.7 && !validatePolicy()) {
+          enabled = false;
+          video.pause();
+          status.textContent = 'Validation failed';
+          caption.textContent = 'Keep the policy in simulation.';
+        }
+        const current = stages.filter(stage => position >= Number(stage.dataset.start)).pop();
+        stages.forEach(stage => {
+          if (stage === current) stage.setAttribute('aria-current', 'step');
+          else stage.removeAttribute('aria-current');
+        });
+      }
+      diagnosis.hidden = position < 11.75 || position >= 13.5;
+      design.hidden = position < 13.5 || position >= 18.3;
+      if (!design.hidden) {
+        rules.forEach((row, i) => row.classList.toggle('revealed', position >= [13.5, 14.47, 15.64, 16.53][i]));
+      }
+      chart.hidden = position < 18.3 || position >= 24.7;
       if (!chart.hidden) {
         updatePolicy(Math.max(0, Math.min(steps, Math.floor((position - updateStart) * steps / updateLength))));
       }
-      const cue = cues.filter(item => position >= item[0]).pop();
-      if (!cue || cue === activeCue) return;
-      activeCue = cue;
-      status.textContent = cue[1];
-      status.dataset.signal = cue[3] || 'plan';
-      caption.textContent = cue[2];
-      const current = stages.filter(stage => position >= Number(stage.dataset.start)).pop();
-      stages.forEach(stage => {
-        if (stage === current) stage.setAttribute('aria-current', 'step');
-        else stage.removeAttribute('aria-current');
-      });
     }
     const updateControl = () => {
       control.classList.toggle('playing', !video.paused);
@@ -131,9 +278,9 @@
       if (video.dataset.theme === theme) return;
       if (video.readyState) position = video.currentTime;
       video.dataset.theme = theme;
-      video.poster = 'media/assembly-' + theme + '.webp';
+      video.poster = 'media/agent-cycle-' + theme + '.webp';
       video.preload = position > 0 ? 'auto' : 'none';
-      video.src = 'media/assembly-' + theme + '.mp4';
+      video.src = 'media/agent-cycle-' + theme + '.mp4';
       if (position > 0) video.currentTime = position;
       control.hidden = false;
       updatePlayback();

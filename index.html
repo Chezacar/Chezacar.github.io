@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://chezacar.github.io/">
   <link rel="icon" type="image/png" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_32x32_fill_lanczos_center_3.png">
   <link rel="apple-touch-icon" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_180x180_fill_lanczos_center_3.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261218f">
+  <link rel="stylesheet" href="assets/site.css?v=20261218g">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zixing Lei | Agentic AI Research">
   <meta property="og:description" content="Research in robot use agents, foundation models, and reinforcement learning.">
@@ -98,23 +98,42 @@
           <h1 id="agentic-hero-title">Agents that improve,<br><span>explore, and act.</span></h1>
           <p class="agentic-intro">I study how generalist agents help robots learn from their own attempts. My research with Prof. Siheng Chen focuses on robot use agents, foundation models, and reinforcement learning.</p>
         </div>
-        <figure class="agentic-demo" aria-label="An illustrated Agentic RL task. Two robot arms replace a power module. Misalignment and spring-back give negative rewards. Aligning the pins, turning the lock and fastening the bolt gives a positive reward. The agent reuses that sequence on a rotated socket.">
-          <video poster="media/assembly-light.webp" muted loop playsinline preload="none" width="936" height="780" aria-hidden="true"></video>
-          <div class="mission"><strong>Agentic RL</strong><span data-signal="plan">Dual-arm assembly</span></div>
-          <div class="agentic-policy" hidden>
-            <strong>Plan probability</strong>
-            <div><span>Align + lock</span><output></output><i></i></div>
-            <div><span>Align only</span><output></output><i></i></div>
-            <div><span>Press directly</span><output></output><i></i></div>
-            <label>Update <input type="range" min="0" max="16" value="0" aria-label="Inspect a policy update"><span>0/16</span></label>
+        <figure class="agentic-demo" aria-label="Illustration of a general agent improving dual-arm assembly. It diagnoses a jam and a spring-back, reconstructs the workcell in simulation, designs rewards, scales policy training and deploys the new sequence to a rotated fixture.">
+          <div class="agentic-scene">
+            <video poster="media/agent-cycle-light.webp" muted loop playsinline preload="none" width="864" height="720" aria-hidden="true"></video>
+            <canvas width="1080" height="900" aria-hidden="true"></canvas>
+            <div class="mission">
+              <strong>General Agent</strong><small>Agentic RL · Demo</small>
+              <span data-signal="plan">Coordinate both arms</span>
+            </div>
+            <div class="agentic-diagnosis" hidden>
+              <strong>Digital twin</strong>
+              <span>Rim contact <b>90° off</b></span>
+              <span>Spring-back <b>No lock</b></span>
+            </div>
+            <div class="agentic-rewards" hidden>
+              <strong>Reward design</strong>
+              <span>Rim contact <b></b></span>
+              <span>Full insertion <b></b></span>
+              <span>Spring-back <b></b></span>
+              <span>Lock engaged <b></b></span>
+            </div>
+            <div class="agentic-policy" hidden>
+              <strong>Plan probability</strong>
+              <div><span>Align + lock</span><output></output><i></i></div>
+              <div><span>Align only</span><output></output><i></i></div>
+              <div><span>Press directly</span><output></output><i></i></div>
+              <label>Update <input type="range" min="0" max="16" value="0" aria-label="Inspect a policy update"><span>0/16</span></label>
+            </div>
           </div>
           <figcaption>
-            <span class="agentic-demo-label">Two arms swap and lock a power module.</span>
+            <span class="agentic-demo-label">From failed insertions to a new robot policy.</span>
             <div class="agentic-demo-stages" role="group" aria-label="Jump to a stage" hidden>
-              <button type="button" data-start="0">Swap</button>
-              <button type="button" data-start="4.35">Trials</button>
-              <button type="button" data-start="13.7">Policy</button>
-              <button type="button" data-start="17.99">Transfer</button>
+              <button type="button" data-start="0">Diagnose</button>
+              <button type="button" data-start="9.5">Real2Sim</button>
+              <button type="button" data-start="13.5">Reward</button>
+              <button type="button" data-start="18.3">Scaling RL</button>
+              <button type="button" data-start="24.7">Sim2Real</button>
             </div>
             <button class="agentic-demo-control" type="button" aria-label="Play animation" hidden>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -506,6 +525,6 @@
   </footer>
 
 </div>
-  <script src="assets/site.js?v=20261218f" defer></script>
+  <script src="assets/site.js?v=20261218g" defer></script>
 </body>
 </html>

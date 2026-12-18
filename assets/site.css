@@ -201,41 +201,73 @@ body { margin: 0; overflow-x: hidden; background: var(--page); }
   height: auto;
   mix-blend-mode: var(--blend);
 }
+#zixing-agentic-research .agentic-scene { position: relative; }
+#zixing-agentic-research .agentic-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 #zixing-agentic-research .mission {
   position: absolute;
-  top: 5%;
-  left: 2%;
-  display: flex;
+  top: 0;
+  left: 17%;
+  width: 79%;
+  height: 18%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
   align-items: center;
-  gap: 10px;
-  font-size: clamp(12px, 1.25vw, 14px);
+  gap: 3px;
+  font-size: clamp(12px, 1.27vw, 14px);
   color: var(--body-copy);
 }
-#zixing-agentic-research .mission strong { color: var(--accent); font-weight: 650; }
-#zixing-agentic-research .mission span {
-  border-left: 1px solid var(--agentic-line);
-  padding-left: 10px;
+#zixing-agentic-research .mission strong {
+  color: var(--agentic-ink);
+  font-size: 1.3em;
+  font-weight: 620;
+  letter-spacing: -.025em;
 }
+#zixing-agentic-research .mission small {
+  font-size: .85em;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+#zixing-agentic-research .mission span { grid-column: 1 / -1; color: var(--accent); }
 #zixing-agentic-research .mission [data-signal="feedback"] { color: var(--alert); }
-#zixing-agentic-research .mission [data-signal="memory"] { color: var(--learned); }
-/* Blend moving close-ups into both hero themes. */
+#zixing-agentic-research .mission [data-signal="success"] { color: var(--agentic-robot); }
 #zixing-agentic-research .agentic-demo video {
-  mask-image: linear-gradient(transparent 7%, black 20%, black 87%, transparent 99%),
-              linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(transparent 16%, black 27%, black 87%, transparent 99%),
+              linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
   mask-composite: intersect;
 }
-#zixing-agentic-research .mission { inset: 4.5% 0 auto; justify-content: center; }
-#zixing-agentic-research .mission [data-signal="success"] { color: var(--agentic-robot); }
-#zixing-agentic-research .agentic-policy {
+#zixing-agentic-research :is(.agentic-diagnosis,.agentic-rewards,.agentic-policy) {
   position: absolute;
   width: 42%;
   right: 3%;
-  top: 43%;
+  top: 55%;
   transform: translateY(-50%);
   font-size: clamp(11px, 1.15vw, 13px);
   font-variant-numeric: tabular-nums;
   color: var(--body-copy);
 }
+#zixing-agentic-research :is(.agentic-diagnosis,.agentic-rewards) strong {
+  display: block;
+  margin-bottom: .65em;
+  font-size: 1.2em;
+  color: var(--agentic-ink);
+}
+#zixing-agentic-research :is(.agentic-diagnosis,.agentic-rewards) span {
+  display: flex;
+  justify-content: space-between;
+  padding: .62em 0;
+  border-bottom: 1px solid var(--agentic-line);
+}
+#zixing-agentic-research :is(.agentic-diagnosis,.agentic-rewards) b { color: var(--alert); }
+#zixing-agentic-research .agentic-rewards .positive b { color: var(--agentic-robot); }
+#zixing-agentic-research .agentic-rewards span:not(.revealed) { visibility: hidden; }
 #zixing-agentic-research .agentic-policy strong { color: var(--agentic-ink); font-size: 1.12em; }
 #zixing-agentic-research .agentic-policy div {
   display: flex;
@@ -270,7 +302,7 @@ body { margin: 0; overflow-x: hidden; background: var(--page); }
   cursor: pointer;
 }
 @media (max-width: 389px) {
-  #zixing-agentic-research .agentic-policy { width: 45%; right: 1%; }
+  #zixing-agentic-research :is(.agentic-policy,.agentic-diagnosis,.agentic-rewards) { width: 45%; right: 1%; }
   #zixing-agentic-research .agentic-policy div { margin: .8em 0; }
 }
 #zixing-agentic-research .agentic-demo figcaption {
@@ -279,7 +311,7 @@ body { margin: 0; overflow-x: hidden; background: var(--page); }
   align-items: center;
   gap: 0 13px;
   margin: -1% auto 0;
-  width: min(100%, 394px);
+  width: min(100%, 455px);
   color: var(--body-copy);
 }
 #zixing-agentic-research .agentic-demo-label {
@@ -293,7 +325,7 @@ body { margin: 0; overflow-x: hidden; background: var(--page); }
   gap: 7px;
 }
 #zixing-agentic-research .agentic-demo-stages button {
-  flex: 1;
+  flex: 1 0 auto;
   padding: 6px 0;
   color: var(--agentic-secondary);
   font-size: 12px;
@@ -328,6 +360,12 @@ body { margin: 0; overflow-x: hidden; background: var(--page); }
   #zixing-agentic-research .agentic-demo-stages { gap: 4px; }
 }
 #zixing-agentic-research .agentic-demo figcaption { min-height: 48px; }
+@media (max-width: 400px), (min-width: 741px) and (max-width: 860px) {
+  #zixing-agentic-research .agentic-demo figcaption { gap: 0 7px; grid-template-columns: 30px 1fr; }
+  #zixing-agentic-research .agentic-demo-control { width: 30px; height: 30px; }
+  #zixing-agentic-research .agentic-demo-stages button { font-size: 10px; letter-spacing: -.016em; }
+  #zixing-agentic-research .agentic-policy div { margin: .65em 0; }
+}
 @media (max-width: 940px) {
   #zixing-agentic-research .agentic-demo figcaption { min-height: 63px; }
 }
