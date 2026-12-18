@@ -1,50 +1,113 @@
 (() => {
   const root = document.getElementById('zixing-agentic-research');
   if (!root) return;
-  // Play the example only while it is visible. Explicit pause overrides autoplay.
+  // Resolve the preference before switching the animation to its matching render.
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const themeButtons = [...root.querySelectorAll('[data-mode]')];
+  let preference = 'system';
+  try { preference = localStorage.getItem('zixing-theme') || preference; } catch {}
+  function applyTheme() {
+    if (!themeButtons.some(button => button.dataset.mode === preference)) preference = 'system';
+    const theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference;
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#080f19' : '#f8fbfe';
+    themeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === preference));
+    root.dispatchEvent(new CustomEvent('themechange', {detail: theme}));
+  }
+  themeButtons.forEach(button => button.addEventListener('click', () => {
+    preference = button.dataset.mode;
+    try { localStorage.setItem('zixing-theme', preference); } catch {}
+    applyTheme();
+  }));
+  root.querySelector('.theme-switch').hidden = false;
+  systemTheme.addEventListener('change', applyTheme);
+  window.addEventListener('storage', event => {
+    if (event.key === 'zixing-theme' || event.key === null) {
+      preference = event.newValue || 'system';
+      applyTheme();
+    }
+  });
+
   const demo = root.querySelector('.agentic-demo');
   if (demo) {
     const video = demo.querySelector('video');
-    const control = demo.querySelector('button');
+    const control = demo.querySelector('.agentic-demo-control');
     const stages = [...demo.querySelectorAll('[data-start]')];
-    const segments = stages.map((stage) => {
-      const segment = document.createElement('i');
-      stage.parentElement.append(segment);
-      return segment;
-    });
+    const status = demo.querySelector('[data-signal]');
+    const caption = demo.querySelector('.agentic-demo-label');
+    const cues = [
+      [0, 'Drive to the flag', 'The agent sends the rover toward the flag.'],
+      [1.4, 'Route blocked', 'The rover reports a gap it cannot cross.', 'feedback'],
+      [3.9, 'Bridge → Cross', 'The agent asks the arm to build a bridge.'],
+      [5.7, 'Align the deck', 'The arm rotates the deck to fit the gap.'],
+      [8.1, 'Test the route', 'The rover checks that the bridge holds.'],
+      [9.9, 'Saved · Bridge → Cross', 'The agent saves the plan after a safe crossing.', 'memory'],
+      [12.1, 'Two gaps detected', 'On a new course, the agent plans ahead.', 'memory'],
+      [12.68, 'Bridge 1 of 2', 'The agent builds before sending the rover.', 'memory'],
+      [16.49, 'Bridge 2 of 2', 'It adapts the same skill to the second gap.', 'memory'],
+      [20.1, 'Cross both bridges', 'The rover crosses both gaps on its first try.', 'memory'],
+      [22, 'Goal reached', 'The rover reaches the flag without stopping.', 'memory']
+    ];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let enabled = !reducedMotion.matches;
     let inView = false;
-
+    let activeCue;
+    let position = 0;
     const updatePlayback = () => {
       if (!enabled || !inView || document.hidden) video.pause();
-      else video.play().catch(() => {}); // The poster and play button remain available.
+      else video.play().catch(() => {});
     };
-    const showStage = () => {
-      const current = stages.filter((stage) => video.currentTime >= Number(stage.dataset.start)).pop();
-      stages.forEach((stage, i) => {
-        stage.hidden = stage !== current;
-        segments[i].classList.toggle('active', stage === current);
+    function showStage() {
+      if (!video.readyState || video.seeking) return;
+      position = video.currentTime;
+      const cue = cues.filter(item => position >= item[0]).pop();
+      if (!cue || cue === activeCue) return;
+      activeCue = cue;
+      status.textContent = cue[1];
+      status.dataset.signal = cue[3] || 'plan';
+      caption.textContent = cue[2];
+      const current = stages.filter(stage => position >= Number(stage.dataset.start)).pop();
+      stages.forEach(stage => {
+        if (stage === current) stage.setAttribute('aria-current', 'step');
+        else stage.removeAttribute('aria-current');
       });
-    };
+    }
     const updateControl = () => {
       control.classList.toggle('playing', !video.paused);
       control.setAttribute('aria-label', video.paused ? 'Play animation' : 'Pause animation');
     };
-
-    control.hidden = false;
+    root.addEventListener('themechange', ({detail: theme}) => {
+      if (video.dataset.theme === theme) return;
+      if (video.readyState) position = video.currentTime;
+      video.dataset.theme = theme;
+      video.poster = 'media/bridge-' + theme + '.webp';
+      video.preload = position > 0 ? 'auto' : 'none';
+      video.src = 'media/bridge-' + theme + '.mp4';
+      if (position > 0) video.currentTime = position;
+      control.hidden = false;
+      updatePlayback();
+    });
     control.addEventListener('click', () => {
       enabled = video.paused;
       updatePlayback();
     });
-    video.addEventListener('playing', () => {
-      demo.classList.add('started');
+    stages.forEach(stage => stage.addEventListener('click', () => {
+      position = Number(stage.dataset.start) + .04;
+      video.currentTime = position;
+      updatePlayback();
+    }));
+    video.addEventListener('loadeddata', () => {
+      stages[0].parentElement.hidden = false;
       showStage();
-      updateControl();
     });
+    video.addEventListener('playing', updateControl);
     video.addEventListener('pause', updateControl);
     video.addEventListener('timeupdate', showStage);
-    video.addEventListener('error', () => { control.hidden = true; });
+    video.addEventListener('seeked', showStage);
+    video.addEventListener('error', () => {
+      control.hidden = true;
+      stages[0].parentElement.hidden = true;
+    });
     reducedMotion.addEventListener('change', () => {
       enabled = !reducedMotion.matches;
       updatePlayback();
@@ -55,6 +118,7 @@
       updatePlayback();
     }).observe(demo);
   }
+  applyTheme();
 
   const filters = root.querySelectorAll('[data-agentic-filter]');
   const papers = root.querySelectorAll('[data-agentic-tags]');

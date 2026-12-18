@@ -6,11 +6,21 @@
   <title>Zixing Lei | Agentic AI Research</title>
   <meta name="description" content="Zixing Lei is a PhD student at Shanghai Jiao Tong University, supervised by Prof. Siheng Chen, researching robot use agents, foundation models, and reinforcement learning.">
   <meta name="author" content="Zixing Lei">
-  <meta name="theme-color" content="#171719">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fbfe">
+  <script>
+    (() => {
+      let mode = 'system';
+      try { mode = localStorage.getItem('zixing-theme') || mode; } catch {}
+      const dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#080f19' : '#f8fbfe';
+    })();
+  </script>
   <link rel="canonical" href="https://chezacar.github.io/">
   <link rel="icon" type="image/png" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_32x32_fill_lanczos_center_3.png">
   <link rel="apple-touch-icon" href="media/icon_hue517f050d4cd76a656bcd0cdbfd29506_4134_180x180_fill_lanczos_center_3.png">
-  <link rel="stylesheet" href="assets/site.css?v=20261218d">
+  <link rel="stylesheet" href="assets/site.css?v=20261218e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zixing Lei | Agentic AI Research">
   <meta property="og:description" content="Research in robot use agents, foundation models, and reinforcement learning.">
@@ -59,6 +69,17 @@
         <a href="#agentic-experience">Experience</a>
         <a href="mailto:chezacarss@sjtu.edu.cn">Contact</a>
       </div>
+      <div class="theme-switch" role="group" aria-label="Color theme" hidden>
+        <button type="button" data-mode="light" aria-label="Light theme" title="Light theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+        <button type="button" data-mode="system" aria-label="Use system theme" title="Use system theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3m-4 0h8"/></svg>
+        </button>
+        <button type="button" data-mode="dark" aria-label="Dark theme" title="Dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.1 9.1 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -77,18 +98,17 @@
           <h1 id="agentic-hero-title">Agents that improve,<br><span>explore, and act.</span></h1>
           <p class="agentic-intro">I study how generalist agents help robots learn from their own attempts. My research with Prof. Siheng Chen focuses on robot use agents, foundation models, and reinforcement learning.</p>
         </div>
-        <figure class="agentic-demo" aria-label="A robot misses a block. A generalist agent corrects the grasp, and the robot moves the block in both directions.">
-          <video muted loop playsinline preload="none" width="1152" height="960" poster="media/grasp-loop.webp" aria-hidden="true">
-            <source src="media/grasp-loop.mp4" type="video/mp4">
-          </video>
+        <figure class="agentic-demo" aria-label="A general agent learns to coordinate two robots. A rover reports a gap. An arm installs a bridge, and the rover crosses. The agent saves the successful plan and applies it twice on a new course.">
+          <video poster="media/bridge-light.webp" muted loop playsinline preload="none" width="1008" height="840" aria-hidden="true"></video>
+          <div class="mission"><strong>General Agent</strong><span data-signal="memory">Reuse bridge skill × 2</span></div>
           <figcaption>
-            <span class="agentic-demo-label">Learning from feedback</span>
-            <span class="agentic-demo-stages" aria-hidden="true">
-              <span data-start="0">The gripper misses the block.</span>
-              <span data-start="3.1" hidden>The agent revises the grasp point.</span>
-              <span data-start="6.45" hidden>The robot grasps and places the block.</span>
-              <span data-start="10.8" hidden>The robot adapts to a new position.</span>
-            </span>
+            <span class="agentic-demo-label">The agent reuses a skill to bridge two gaps.</span>
+            <div class="agentic-demo-stages" role="group" aria-label="Jump to a stage" hidden>
+              <button type="button" data-start="0">Explore</button>
+              <button type="button" data-start="3.9">Replan</button>
+              <button type="button" data-start="8.1">Learn</button>
+              <button type="button" data-start="12.1">Transfer</button>
+            </div>
             <button class="agentic-demo-control" type="button" aria-label="Play animation" hidden>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path class="play" d="M4 2l10 6-10 6z"/>
@@ -479,6 +499,6 @@
   </footer>
 
 </div>
-  <script src="assets/site.js?v=20261218d" defer></script>
+  <script src="assets/site.js?v=20261218e" defer></script>
 </body>
 </html>
