@@ -30,11 +30,10 @@
 
   const demo = root.querySelector('.agentic-demo');
   if (demo) {
-    const video = demo.querySelector('video');
     const control = demo.querySelector('.agentic-demo-control');
     const stages = [...demo.querySelectorAll('[data-start]')];
     const status = demo.querySelector('[data-signal]');
-    const caption = demo.querySelector('.agentic-demo-label');
+    const caption = demo.querySelector('.agentic-demo-label span');
     // Illustrative event-level model. The 3D motion is choreographed, not robot telemetry.
     const plans = [
       { align: true, lock: true },
@@ -61,7 +60,6 @@
     const bars = [...chart.querySelectorAll('div')];
     const slider = chart.querySelector('input');
     const steps = Number(slider.max);
-    const diagnosis = demo.querySelector('.agentic-diagnosis');
     const design = demo.querySelector('.agentic-rewards');
     const rules = [...design.querySelectorAll('span')];
     Object.values(terms).forEach((value, i) => {
@@ -111,14 +109,11 @@
         bar.querySelector('output').textContent = width;
         bar.style.setProperty('--probability', width);
       });
-      status.textContent = 'Scaling RL · ' + batch + (batch === 1 ? ' simulation' : ' simulations');
+      if (!slider.parentElement.hidden) status.textContent = 'Scaling RL · ' + batch + (batch === 1 ? ' simulation' : ' simulations');
     }
     slider.addEventListener('input', () => {
       enabled = false;
-      video.pause();
-      const step = Number(slider.value);
-      updatePolicy(step);
-      video.currentTime = updateStart + (step + .25) * updateLength / steps;
+      seek(updateStart + (Number(slider.value) + .25) * updateLength / steps);
     });
     function validatePolicy() {
       const {policy} = trainTo(steps);
@@ -144,177 +139,254 @@
       [32.85, 'Tighten the bolt', 'The left arm secures the retaining bolt.'],
       [34.36, 'Verify · Power restored', 'The arms confirm the module stayed locked.', 'success']
     ];
-    // The agent remains in view throughout. Pulses reverse when the robot reports a fault.
-    const canvas = demo.querySelector('canvas');
+    const scene = demo.querySelector('.agentic-scene');
+    const canvas = scene.querySelector('.agent-orbit');
     const ctx = canvas.getContext('2d');
-    const points = Array.from({ length: 27 }, (_, i) => {
-      const y = (i + .5) / 13.5 - 1;
-      const r = Math.sqrt(1 - y * y);
-      return [r * Math.cos(i * 2.4), y, r * Math.sin(i * 2.4)];
-    });
-    function drawAgent(time) {
-      const dark = document.documentElement.dataset.theme === 'dark';
-      const accent = dark ? '#6ce9ff' : '#006489';
-      const returnSignal = (time >= 4.81 && time < 6.82) || (time >= 8.34 && time < 9.5);
-      const deployment = time >= 24.7 && time < 27.3;
-      const signal = returnSignal ? (dark ? '#ff8d70' : '#c94219') :
-        (deployment || time >= 34.36) ? (dark ? '#49f6b6' : '#00805f') : accent;
-      ctx.clearRect(0, 0, 1080, 900);
-      const dot = (x, y, r, color) => {
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, 2 * Math.PI);
-        ctx.fill();
-      };
-      const x0 = 98, y0 = 83;
-      const network = points.map(([x, y, z]) => {
-        const angle = time * Math.PI / 3;
-        return [x0 + 45 * (x * Math.cos(angle) - z * Math.sin(angle)), y0 + 45 * y, z * Math.cos(angle) + x * Math.sin(angle)];
-      });
-      const light = ctx.createRadialGradient(x0, y0, 0, x0, y0, 77);
-      light.addColorStop(0, accent + '65');
-      light.addColorStop(1, accent + '00');
-      ctx.fillStyle = light;
-      ctx.fillRect(0, 0, 180, 165);
-      ctx.lineWidth = 1.5;
-      network.forEach(([x, y, z], i) => {
-        ctx.beginPath();
-        network.slice(i + 1).forEach(([a, b, c]) => {
-          if (Math.hypot(a - x, b - y, (c - z) * 45) < 43) {
-            ctx.moveTo(x, y);
-            ctx.lineTo(a, b);
-          }
-        });
-        ctx.strokeStyle = accent + (z < 0 ? '63' : 'c0');
-        ctx.stroke();
-        dot(x, y, 3.4 + z * 1.7, accent);
-      });
-      const angle = time * Math.PI;
-      ctx.strokeStyle = signal;
-      ctx.lineWidth = 2.7;
+    const model = scene.querySelector('.workcell-model');
+    const feedback = scene.querySelector('.agentic-feedback');
+    const tau = Math.PI * 2;
+    const { cos, sin, PI } = Math;
+    const dot = (x, y, radius, color) => {
+      ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(x0, y0, 57, angle, angle + 4.8);
+      ctx.arc(x, y, radius, 0, tau);
+      ctx.fill();
+    };
+    function stroke(color, width) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
       ctx.stroke();
-      dot(x0 + 57 * Math.cos(angle), y0 + 57 * Math.sin(angle), 5, signal);
-      if (time > 35.28) return;
-      const destinations = deployment ? [[277, 383], [800, 383]] :
-        time < 3.6 ? [[364, 432], [806, 459]] :
-        time < 9.5 ? [[523, 619]] :
-        time < 11.75 || time > 27.3 ? [[540, 528]] : [[269, 474]];
-      destinations.forEach(([x, y]) => {
-        ctx.beginPath();
-        ctx.setLineDash([5, 9]);
-        ctx.lineWidth = 2.9;
-        ctx.strokeStyle = signal + 'b0';
-        ctx.moveTo(x0, y0 + 57);
-        ctx.quadraticCurveTo(x0, y, x, y);
-        ctx.stroke();
-        ctx.setLineDash([]);
-        for (let j = 0; j < 2; j++) {
-          let t = (time * .92 + j / 2) % 1;
-          if (returnSignal || time >= 34.36 || (time > 9.5 && time < 13.5)) t = 1 - t;
-          const dx = x0 + t * t * (x - x0);
-          const dy = y + (1 - t) ** 2 * (y0 + 57 - y);
-          dot(dx, dy, 13, signal + '42');
-          dot(dx, dy, 6, signal);
+    }
+
+    // Project a moving field of meridians onto the central sphere.
+    function nucleus(t, dark) {
+      ctx.save();
+      ctx.translate(540, 347);
+      const accent = dark ? '#7aeaff' : '#066696';
+      const r = 123 + 2.3 * sin(t * PI);
+      const angle = t * PI / 6;
+      const glass = ctx.createRadialGradient(-42, -52, 5, 2, 4, r + 8);
+      glass.addColorStop(0, '#227ac5');
+      glass.addColorStop(.42, '#133b91');
+      glass.addColorStop(.8, '#081f5c');
+      glass.addColorStop(.96, '#036bb7');
+      glass.addColorStop(1, '#78ebff');
+      dot(0, 0, r, glass);
+      ctx.save();
+      ctx.clip();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let j = 0; j < 3; j++) {
+        ctx.rotate(2.094);
+        const tint = ['#1fc2ec', '#575df4', '#1299da'][j];
+        for (let n = 0; n < 22; n++) {
+          const phi = n / 21;
+          ctx.beginPath();
+          for (let i = 0; i <= 72; i++) {
+            const a = tau * i / 72;
+            const v = a + .77 * sin(2 * a + angle + j) + phi * .4;
+            const width = r * (.81 + .17 * cos(3 * a + phi * 4 + angle));
+            const x = width * cos(v);
+            const y = width * sin(v) * (.42 + .42 * phi) + 51 * sin(2 * a - angle + phi * 2.1);
+            ctx.lineTo(x, y);
+          }
+          stroke(tint + (n % 5 === 0 ? 'b3' : '49'), n % 5 === 0 ? 2.3 : 1.1);
         }
-      });
+      }
+      ctx.restore();
+      const nodes = [];
+      for (let i = 0; i < 62; i++) {
+        const h = (i + .5) / 31 - 1;
+        const d = Math.sqrt(1 - h * h), phase = i * 2.39996 + angle;
+        const x = d * cos(phase), z = d * sin(phase);
+        if (z < -.06) continue;
+        nodes.push([r * (x * .87 - h * .49), r * (x * .49 + h * .87), z]);
+      }
+      ctx.beginPath();
+      for (let i = 0; i < nodes.length; i++) {
+        const [x,y,z] = nodes[i];
+        for (let k = 0; k < i; k++) {
+          const [u,v,w] = nodes[k];
+          if (Math.hypot(x-u,y-v,(z-w)*r) < 65) { ctx.moveTo(x,y); ctx.lineTo(u,v); }
+        }
+      }
+      stroke('#c3efff7f',1.4);
+      for (const [x,y,z] of nodes) dot(x,y,2.4+z*1.6,'#eefbff');
+      ctx.beginPath();ctx.arc(0,0,r,0,tau);stroke(dark?'#a4ffff':'#0d80bf',2.3);
+      for (let j = 0; j < 2; j++) {
+        ctx.save();
+        ctx.rotate((j ? -.62 : .49) + .13 * sin(angle));
+        const a = (j ? -1 : 1) * 2 * angle + j;
+        ctx.beginPath();
+        ctx.ellipse(0,0,168,78,0,0,PI);
+        stroke(accent + '9d',2.1);
+        ctx.beginPath();
+        ctx.ellipse(0,0,168,78,0,PI,tau);
+        stroke(accent + '55',1.5);
+        dot(168*cos(a),78*sin(a),6,j ? (dark?'#c1a5ff':'#7354cb') : accent);
+        ctx.restore();
+      }
+      ctx.restore();
     }
-    let frame = 0;
-    function animateAgent() {
-      cancelAnimationFrame(frame);
-      drawAgent(video.currentTime);
-      if (!video.paused && !document.hidden) frame = requestAnimationFrame(animateAgent);
+
+    function drawOrbit(t) {
+      ctx.clearRect(0,0,1080,800);
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const primary = dark ? '#69e5ff' : '#007795';
+      const alarm = dark ? '#ff9575' : '#c64324';
+      const green = dark ? '#5de6b3' : '#007957';
+      const purple = dark ? '#c4a3ff' : '#7752cd';
+      const fault = (t >= 4.81 && t < 6.82) || (t >= 8.34 && t < 9.5);
+      const deploying = t >= 24.7;
+      const reward = t >= 13.5 && t < 18.3;
+      const trainingNow = t >= 18.3 && t < 24.7;
+      // Each branch is anchored to a particular station. Feedback travels inward.
+      function branch(x, y, bx, by, active, reverse, color) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(bx, by, 540, 347);
+        if (!active) ctx.setLineDash([5,8]);
+        stroke(color + (active ? 'a8' : '69'), active ? 3.6 : 2.2);
+        ctx.setLineDash([]);
+        dot(x,y,4.6,color);
+        if (!active) return;
+        for (let i = 0; i < 2; i++) {
+          let a = ((t * 2 / 3 + i / 2) % 1) * .67;
+          if (!reverse) a = .67 - a;
+          const b = 1 - a;
+          const px = b*b*x + 2*b*a*bx + a*a*540;
+          const py = b*b*y + 2*b*a*by + a*a*347;
+          dot(px,py,14,color+'32'); dot(px,py,7,color);
+        }
+      }
+      branch(342,220,414,213,t<9.5 || deploying,fault || t>=34.36,fault ? alarm : deploying ? green : primary);
+      branch(738,220,666,213,t>=9.5 && t<26.5,t>=11.75 && t<18.3 || deploying,primary);
+      branch(187,456,253,351,reward || fault,fault, fault ? alarm : primary);
+      branch(892,456,832,351,trainingNow || t>=24.7 && t<26.88,t>=23.9,purple);
+      nucleus(t,dark);
+      if (t < 13.5) {
+        // Normalized contact and insertion-depth traces from the illustrated attempts.
+        const pulse=(x,mean,width)=>Math.exp(-(((x-mean)/width)**2));
+        for (let i=0;i<3;i++) {
+          ctx.beginPath();ctx.moveTo(36,574+i*48);ctx.lineTo(339,574+i*48);
+          stroke(primary+'35',1.6);
+        }
+        for (let i=0;i<2;i++) {
+          ctx.beginPath();
+          for(let k=0;k<=100;k++){
+            const x=k*.135;
+            const v=i===0 ? .85*pulse(x,5.34,.35)+.34*pulse(x,8.11,.27) :
+              .28*pulse(x,5.4,.61)+.94*pulse(x,8.1,.68);
+            ctx.lineTo(36+k*3.03,669-99*v-i*14);
+          }
+          stroke(i===0?alarm:primary,3.8);
+        }
+        const x=36+t/13.5*303;
+        ctx.beginPath();ctx.moveTo(x,562);ctx.lineTo(x,675);
+        stroke(primary,2);dot(x,564,5,primary);
+      }
     }
-    video.addEventListener('playing', animateAgent);
-    video.addEventListener('seeked', animateAgent);
-    root.addEventListener('themechange', animateAgent);
+    // A single playhead drives the 3D poses, signal flow and the policy chart.
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let enabled = !reducedMotion.matches;
     let inView = false;
-    let activeCue;
+    let request = 0;
+    let lastFrame = 0;
     let position = 0;
-    const updatePlayback = () => {
-      if (!enabled || !inView || document.hidden) video.pause();
-      else video.play().catch(() => {});
-    };
-    function showStage() {
-      if (!video.readyState || video.seeking) return;
-      position = video.currentTime;
+    let renderCell;
+    let lastPose = -1;
+    let activeCue;
+    let currentStep = -1;
+    const duration = 36;
+    const isPlaying = () => enabled && inView && !document.hidden;
+    function drawScene(force = false) {
+      if (renderCell && (force || Math.abs(position - lastPose) >= (position >= 19.24 && position < 24.7 ? .068 : .032))) {
+        renderCell(position, document.documentElement.dataset.theme === 'light');
+        lastPose = position;
+      }
+      drawOrbit(position);
       const cue = cues.filter(item => position >= item[0]).pop();
-      if (!cue) return;
-      if (cue !== activeCue) {
+      const changed = cue !== activeCue;
+      if (changed) {
         activeCue = cue;
         status.textContent = cue[1];
         status.dataset.signal = cue[3] || 'plan';
         caption.textContent = cue[2];
-        if (cue[0] === 24.7 && !validatePolicy()) {
-          enabled = false;
-          video.pause();
-          status.textContent = 'Validation failed';
-          caption.textContent = 'Keep the policy in simulation.';
-        }
         const current = stages.filter(stage => position >= Number(stage.dataset.start)).pop();
         stages.forEach(stage => {
           if (stage === current) stage.setAttribute('aria-current', 'step');
           else stage.removeAttribute('aria-current');
         });
+        if (position >= 24.7 && !validatePolicy()) {
+          enabled = false;
+          status.textContent = 'Validation failed';
+          caption.textContent = 'Keep the policy in simulation.';
+        }
+        feedback.hidden = position >= 13.5;
+        design.hidden = !feedback.hidden;
+        slider.parentElement.hidden = position < 18.3 || position >= 24.7;
       }
-      diagnosis.hidden = position < 11.75 || position >= 13.5;
-      design.hidden = position < 13.5 || position >= 18.3;
       if (!design.hidden) {
-        rules.forEach((row, i) => row.classList.toggle('revealed', position >= [13.5, 14.47, 15.64, 16.53][i]));
+        rules.forEach((row,i)=>row.classList.toggle('revealed',position >= [13.5,14.47,15.64,16.53][i]));
       }
-      chart.hidden = position < 18.3 || position >= 24.7;
-      if (!chart.hidden) {
-        updatePolicy(Math.max(0, Math.min(steps, Math.floor((position - updateStart) * steps / updateLength))));
+      const step = Math.max(0,Math.min(steps,Math.floor((position-updateStart)*steps/updateLength)));
+      if (changed || step !== currentStep || force) {
+        currentStep = step;
+        updatePolicy(step);
       }
     }
-    const updateControl = () => {
-      control.classList.toggle('playing', !video.paused);
-      control.setAttribute('aria-label', video.paused ? 'Play animation' : 'Pause animation');
+    function frame(now) {
+      if (!isPlaying()) return;
+      if (!lastFrame) lastFrame = now;
+      if (now - lastFrame >= 32) {
+        position = (position + Math.min(now-lastFrame,150)/1000) % duration;
+        lastFrame = now;
+        drawScene();
+      }
+      request = requestAnimationFrame(frame);
+    }
+    function syncPlayback() {
+      cancelAnimationFrame(request);
+      lastFrame = 0;
+      const playing = isPlaying();
+      control.classList.toggle('playing', playing);
+      control.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+      if (playing) request = requestAnimationFrame(frame);
+    }
+    function seek(time) {
+      position = time;
+      lastFrame = 0;
+      drawScene(true);
+      syncPlayback();
+    }
+    stages.forEach(stage=>stage.addEventListener('click',()=>seek(Number(stage.dataset.start)+.04)));
+    control.addEventListener('click',()=>{ enabled = !enabled; syncPlayback(); });
+    reducedMotion.addEventListener('change',()=>{enabled=!reducedMotion.matches;syncPlayback();});
+    document.addEventListener('visibilitychange',syncPlayback);
+    root.addEventListener('themechange',()=>drawScene(true));
+    const fallback = () => {
+      renderCell = null;
+      model.classList.add('static');
     };
-    root.addEventListener('themechange', ({detail: theme}) => {
-      if (video.dataset.theme === theme) return;
-      if (video.readyState) position = video.currentTime;
-      video.dataset.theme = theme;
-      video.poster = 'media/agent-cycle-' + theme + '.webp';
-      video.preload = position > 0 ? 'auto' : 'none';
-      video.src = 'media/agent-cycle-' + theme + '.mp4';
-      if (position > 0) video.currentTime = position;
-      control.hidden = false;
-      updatePlayback();
-    });
-    control.addEventListener('click', () => {
-      enabled = video.paused;
-      updatePlayback();
-    });
-    stages.forEach(stage => stage.addEventListener('click', () => {
-      position = Number(stage.dataset.start) + .04;
-      video.currentTime = position;
-      updatePlayback();
-    }));
-    video.addEventListener('loadeddata', () => {
-      stages[0].parentElement.hidden = false;
-      showStage();
-    });
-    video.addEventListener('playing', updateControl);
-    video.addEventListener('pause', updateControl);
-    video.addEventListener('timeupdate', showStage);
-    video.addEventListener('seeked', showStage);
-    video.addEventListener('error', () => {
-      control.hidden = true;
-      stages[0].parentElement.hidden = true;
-    });
-    reducedMotion.addEventListener('change', () => {
-      enabled = !reducedMotion.matches;
-      updatePlayback();
-    });
-    document.addEventListener('visibilitychange', updatePlayback);
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      updatePlayback();
+    model.addEventListener('webglcontextlost', event => {event.preventDefault();fallback();});
+    function prepareCell() {
+      try {
+        renderCell = window.createWorkcell(model);
+        model.classList.remove('static');
+        drawScene(true);
+      } catch (error) {
+        fallback();
+        console.warn('Using the transparent workcell illustration.', error);
+      }
+    }
+    model.addEventListener('webglcontextrestored', prepareCell);
+    control.hidden=false;
+    stages[0].parentElement.hidden=false;
+    new IntersectionObserver(([entry])=>{
+      inView=entry.isIntersecting;
+      syncPlayback();
     }).observe(demo);
+    if (window.createWorkcell) prepareCell();
+    else window.addEventListener('agent-model-ready', prepareCell, {once:true});
   }
   applyTheme();
 
