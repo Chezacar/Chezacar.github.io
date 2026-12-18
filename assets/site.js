@@ -35,18 +35,65 @@
     const stages = [...demo.querySelectorAll('[data-start]')];
     const status = demo.querySelector('[data-signal]');
     const caption = demo.querySelector('.agentic-demo-label');
+    // A small illustrative policy over complete insertion plans. Each plan has
+    // a fixed simulated return. The scene is pre-rendered, the chart is computed here.
+    const plans = [
+      { align: true, lock: true },
+      { align: true, lock: false },
+      { align: false, lock: false }
+    ];
+    const rewards = plans.map(plan => !plan.align ? -1 : plan.lock ? 1 : -0.25);
+    const chart = demo.querySelector('.agentic-policy');
+    const bars = [...chart.querySelectorAll('div')];
+    const slider = chart.querySelector('input');
+    const steps = Number(slider.max);
+    const training = [];
+    let logits = plans.map(() => 0);
+    for (let step = 0; step <= steps; step++) {
+      const weights = logits.map(Math.exp);
+      const sum = weights.reduce((a, b) => a + b);
+      const policy = weights.map(weight => weight / sum);
+      training.push(policy);
+      // Exact gradient of the expected return under a categorical softmax policy.
+      const expected = policy.reduce((mean, prob, i) => mean + prob * rewards[i], 0);
+      logits = logits.map((logit, i) => logit + 0.54 * policy[i] * (rewards[i] - expected));
+    }
+    function updatePolicy(step) {
+      slider.value = step;
+      slider.nextElementSibling.textContent = step + '/' + steps;
+      bars.forEach((bar, i) => {
+        const width = (training[step][i] * 100).toFixed(1) + '%';
+        bar.querySelector('output').textContent = width;
+        bar.style.setProperty('--probability', width);
+      });
+    }
+    const updateStart = 14.15;
+    const updateLength = 2.21;
+    slider.addEventListener('input', () => {
+      enabled = false;
+      video.pause();
+      const step = Number(slider.value);
+      updatePolicy(step);
+      video.currentTime = updateStart + (step + 0.25) * updateLength / steps;
+    });
     const cues = [
-      [0, 'Drive to the flag', 'The agent sends the rover toward the flag.'],
-      [1.4, 'Route blocked', 'The rover reports a gap it cannot cross.', 'feedback'],
-      [3.9, 'Bridge → Cross', 'The agent asks the arm to build a bridge.'],
-      [5.7, 'Align the deck', 'The arm rotates the deck to fit the gap.'],
-      [8.1, 'Test the route', 'The rover checks that the bridge holds.'],
-      [9.9, 'Saved · Bridge → Cross', 'The agent saves the plan after a safe crossing.', 'memory'],
-      [12.1, 'Two gaps detected', 'On a new course, the agent plans ahead.', 'memory'],
-      [12.68, 'Bridge 1 of 2', 'The agent builds before sending the rover.', 'memory'],
-      [16.49, 'Bridge 2 of 2', 'It adapts the same skill to the second gap.', 'memory'],
-      [20.1, 'Cross both bridges', 'The rover crosses both gaps on its first try.', 'memory'],
-      [22, 'Goal reached', 'The rover reaches the flag without stopping.', 'memory']
+      [0, 'Dual-arm assembly', 'A general agent coordinates both arms.'],
+      [1.4, 'Unlock → Extract', 'One arm removes the old module.'],
+      [2.8, 'Swap modules', 'The other arm brings in its replacement.'],
+      [4.35, 'Trial 1 · Press directly', 'The pins hit the rim of the socket.'],
+      [4.92, 'Misaligned · −1', 'The agent withdraws and rotates the module.', 'feedback'],
+      [6.45, 'Trial 2 · Align only', 'The pins fit, but the spring pushes back.'],
+      [7.59, 'Unlocked · −0.25', 'The module springs out without a twist.', 'memory'],
+      [8.91, 'Trial 3 · Align + lock', 'Press down and turn the module 90°.'],
+      [10.22, 'Secure the latch', 'The left arm tightens the retaining bolt.'],
+      [12.08, 'Power restored · +1', 'The full sequence earns a positive reward.', 'success'],
+      [13.7, 'Policy gradient', 'Simulated rewards guide the policy update.'],
+      [16.36, 'Policy updated', 'The policy now favors aligning and locking.', 'success'],
+      [17.99, 'Transfer · Rotated socket', 'The new socket faces a different direction.'],
+      [20.21, 'Realign the pins', 'The agent adapts the angle before insertion.'],
+      [22.14, 'Press → Twist', 'The module locks on the first try.'],
+      [23.98, 'Fasten the bolt', 'The left arm adjusts to the new bolt position.'],
+      [25.7, 'Power restored · +1', 'The same sequence works on a new fixture.', 'success']
     ];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let enabled = !reducedMotion.matches;
@@ -60,6 +107,10 @@
     function showStage() {
       if (!video.readyState || video.seeking) return;
       position = video.currentTime;
+      chart.hidden = position < 13.7 || position >= 17.55;
+      if (!chart.hidden) {
+        updatePolicy(Math.max(0, Math.min(steps, Math.floor((position - updateStart) * steps / updateLength))));
+      }
       const cue = cues.filter(item => position >= item[0]).pop();
       if (!cue || cue === activeCue) return;
       activeCue = cue;
@@ -80,9 +131,9 @@
       if (video.dataset.theme === theme) return;
       if (video.readyState) position = video.currentTime;
       video.dataset.theme = theme;
-      video.poster = 'media/bridge-' + theme + '.webp';
+      video.poster = 'media/assembly-' + theme + '.webp';
       video.preload = position > 0 ? 'auto' : 'none';
-      video.src = 'media/bridge-' + theme + '.mp4';
+      video.src = 'media/assembly-' + theme + '.mp4';
       if (position > 0) video.currentTime = position;
       control.hidden = false;
       updatePlayback();
