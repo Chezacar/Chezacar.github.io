@@ -677,11 +677,10 @@ body { margin: 0; overflow-x: hidden; background: #ffffff; }
 }
 
 #zixing-agentic-research .agentic-equal-note {
-  display: block;
-  margin-top: 6px;
-  color: #925000;
-  font-size: 12px;
-  font-weight: 550;
+  margin: 10px 0 0;
+  color: var(--agentic-secondary);
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 #zixing-agentic-research .agentic-abstract {
